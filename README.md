@@ -110,6 +110,8 @@ Two practical Aryx Lite behaviors discovered while building this project:
 
 ---
 
-## Licensing (Important!)
-- **This repository (`cricket-aryx`)** is licensed under the **[MIT License](LICENSE)** — free to use, modify, share, and publish.
-- **Aryx Lite** (`giggsoinc/aryx`) is a separate self-hosted dependency licensed by Giggso Inc. under the **Business Source License 1.1 (BSL 1.1)**, converting to **GPL-3.0-or-later on 2029-07-15**. Under BSL 1.1's Additional Use Grant, anyone can self-host Aryx Lite for personal projects, demos, research, or internal company use—just do not host Aryx Lite itself as a commercial multi-tenant SaaS before the change date without a commercial license from Giggso.
+## Licensing, Attribution & Trademarks (Important!)
+- **This repository (`SRIKALYAN03/cricket-aryx`)** is an **independent community project** licensed under the **[MIT License](LICENSE)** — free to use, modify, share, and publish. It is **not a fork** of `giggsoinc/aryx` and contains no Giggso source code.
+- **Built for & Credited to Aryx Lite by Giggso Inc.:** This project integrates with and showcases **[Aryx Lite](https://github.com/giggsoinc/aryx)** by **Giggso Inc.** as a separate self-hosted backend engine. Aryx Lite is licensed separately by Giggso Inc. under the **Business Source License 1.1 (BSL 1.1)**, converting to **GPL-3.0-or-later on 2029-07-15**. Under BSL 1.1's Additional Use Grant, anyone can self-host Aryx Lite for personal projects, demos, academic research, or internal company use—just do not host Aryx Lite itself as a commercial multi-tenant SaaS before the change date without a commercial license from Giggso.
+- **Trademarks & Non-Endorsement:** *"Aryx"* and *"Giggso"* are trademarks of **Giggso Inc.** This project is not officially affiliated with, sponsored by, or endorsed by Giggso Inc.
+- **Want to contribute to Aryx itself?** To submit code changes directly to Giggso's core engine, fork **[giggsoinc/aryx](https://github.com/giggsoinc/aryx)** directly (contributions to `giggsoinc/aryx` are covered by their BSL 1.1 `CONTRIBUTING.md`).
