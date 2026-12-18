@@ -1,0 +1,7 @@
+match_id,venue_name,phase,batter_name,bowler_name,balls_faced,runs_scored,dismissals
+M105,Wankhede Stadium,Middle Overs,S. Yadav,K. Yadav,16,28,0
+M105,Wankhede Stadium,Death Overs,H. Pandya,J. Bumrah,8,11,1
+M106,Narendra Modi Stadium,Powerplay,S. Gill,J. Bumrah,14,15,1
+M106,Narendra Modi Stadium,Middle Overs,S. Gill,R. Jadeja,19,22,0
+M107,M. A. Chidambaram Stadium,Death Overs,R. Singh,R. Jadeja,11,17,1
+M107,M. A. Chidambaram Stadium,Middle Overs,S. Yadav,R. Khan,13,14,1
