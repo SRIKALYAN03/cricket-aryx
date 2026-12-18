@@ -1,0 +1,96 @@
+{
+  "primary_types": [
+    {
+      "name": "Player",
+      "match_keys": ["full_name"],
+      "role": "row",
+      "source_file": "players_auction.csv"
+    },
+    {
+      "name": "MatchDelivery",
+      "match_keys": ["match_id", "phase", "batter_name", "bowler_name"],
+      "role": "row",
+      "source_file": "match_deliveries.csv"
+    },
+    {
+      "name": "PitchReport",
+      "match_keys": ["venue_name"],
+      "role": "row",
+      "source_file": "venue_pitch_reports.json"
+    }
+  ],
+  "dimension_types": [
+    {
+      "name": "Franchise",
+      "source_column": "franchise",
+      "role": "dimension",
+      "from_type": "Player"
+    },
+    {
+      "name": "Venue",
+      "source_column": "venue_name",
+      "role": "dimension",
+      "from_type": "MatchDelivery"
+    },
+    {
+      "name": "Match",
+      "source_column": "match_id",
+      "role": "dimension",
+      "from_type": "MatchDelivery"
+    },
+    {
+      "name": "Player",
+      "source_column": "batter_name",
+      "role": "dimension",
+      "from_type": "MatchDelivery"
+    },
+    {
+      "name": "Player",
+      "source_column": "bowler_name",
+      "role": "dimension",
+      "from_type": "MatchDelivery"
+    }
+  ],
+  "relationships": [
+    {
+      "name": "PLAYED_FOR",
+      "from": "Player",
+      "to": "Franchise",
+      "via_column": "franchise"
+    },
+    {
+      "name": "PLAYED_AT",
+      "from": "MatchDelivery",
+      "to": "Venue",
+      "via_column": "venue_name"
+    },
+    {
+      "name": "IN_MATCH",
+      "from": "MatchDelivery",
+      "to": "Match",
+      "via_column": "match_id"
+    },
+    {
+      "name": "BATTED_BY",
+      "from": "MatchDelivery",
+      "to": "Player",
+      "via_column": "batter_name"
+    },
+    {
+      "name": "BOWLED_BY",
+      "from": "MatchDelivery",
+      "to": "Player",
+      "via_column": "bowler_name"
+    },
+    {
+      "name": "PITCH_REPORT_FOR",
+      "from": "PitchReport",
+      "to": "Venue",
+      "via_column": "venue_name"
+    }
+  ],
+  "outcomes": [
+    "Multi-hop matchup analysis across auction data, ball-by-ball logs, and pitch reports",
+    "Canonical golden Player entities resolving abbreviated names with full provenance"
+  ]
+}

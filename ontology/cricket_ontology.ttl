@@ -1,0 +1,443 @@
+@prefix aryx: <https://cricket-aryx.open/ontology/ontology#> .
+@prefix ent: <https://cricket-aryx.open/ontology/entity/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ent:60 a owl:NamedIndividual,
+        aryx:MatchDelivery ;
+    rdfs:label "Powerplay" ;
+    aryx:BATTED_BY ent:55 ;
+    aryx:BOWLED_BY ent:56 ;
+    aryx:IN_MATCH ent:75 ;
+    aryx:MATCHDELIVERY_PITCHREPORT ent:65 ;
+    aryx:PITCH_REPORT_FOR ent:72 ;
+    aryx:PLAYED_AT ent:72 ;
+    aryx:balls_faced "12"^^xsd:string ;
+    aryx:batter_name "V. Kohli"^^xsd:string ;
+    aryx:bowler_name "J. Bumrah"^^xsd:string ;
+    aryx:dismissals "1"^^xsd:string ;
+    aryx:match_id "M101"^^xsd:string ;
+    aryx:phase "Powerplay"^^xsd:string ;
+    aryx:runs_scored "14"^^xsd:string ;
+    aryx:source "csv:match_deliveries:73c9d7edbca19429" ;
+    aryx:venue_name "M. A. Chidambaram Stadium"^^xsd:string .
+
+ent:61 a owl:NamedIndividual,
+        aryx:MatchDelivery ;
+    rdfs:label "Middle Overs" ;
+    aryx:BATTED_BY ent:55 ;
+    aryx:BOWLED_BY ent:59 ;
+    aryx:IN_MATCH ent:75 ;
+    aryx:MATCHDELIVERY_PITCHREPORT ent:65 ;
+    aryx:PITCH_REPORT_FOR ent:72 ;
+    aryx:PLAYED_AT ent:72 ;
+    aryx:balls_faced "18"^^xsd:string ;
+    aryx:batter_name "V. Kohli"^^xsd:string ;
+    aryx:bowler_name "R. Jadeja"^^xsd:string ;
+    aryx:dismissals "0"^^xsd:string ;
+    aryx:match_id "M101"^^xsd:string ;
+    aryx:phase "Middle Overs"^^xsd:string ;
+    aryx:runs_scored "16"^^xsd:string ;
+    aryx:source "csv:match_deliveries:a4bdfba3650ec26b" ;
+    aryx:venue_name "M. A. Chidambaram Stadium"^^xsd:string .
+
+ent:62 a owl:NamedIndividual,
+        aryx:MatchDelivery ;
+    rdfs:label "Death Overs" ;
+    aryx:BATTED_BY ent:58 ;
+    aryx:BOWLED_BY ent:56 ;
+    aryx:IN_MATCH ent:76 ;
+    aryx:MATCHDELIVERY_PITCHREPORT ent:66 ;
+    aryx:PITCH_REPORT_FOR ent:73 ;
+    aryx:PLAYED_AT ent:73 ;
+    aryx:balls_faced "10"^^xsd:string ;
+    aryx:batter_name "M. S. Dhoni"^^xsd:string ;
+    aryx:bowler_name "J. Bumrah"^^xsd:string ;
+    aryx:dismissals "1"^^xsd:string ;
+    aryx:match_id "M102"^^xsd:string ;
+    aryx:phase "Death Overs"^^xsd:string ;
+    aryx:runs_scored "19"^^xsd:string ;
+    aryx:source "csv:match_deliveries:3b52d884c44445a1" ;
+    aryx:venue_name "Wankhede Stadium"^^xsd:string .
+
+ent:63 a owl:NamedIndividual,
+        aryx:MatchDelivery ;
+    rdfs:label "Middle Overs" ;
+    aryx:BATTED_BY ent:55 ;
+    aryx:BOWLED_BY ent:57 ;
+    aryx:IN_MATCH ent:77 ;
+    aryx:MATCHDELIVERY_PITCHREPORT ent:67 ;
+    aryx:PITCH_REPORT_FOR ent:74 ;
+    aryx:PLAYED_AT ent:74 ;
+    aryx:balls_faced "15"^^xsd:string ;
+    aryx:batter_name "Virat Kohli"^^xsd:string ;
+    aryx:bowler_name "Rashid Khan"^^xsd:string ;
+    aryx:dismissals "1"^^xsd:string ;
+    aryx:match_id "M103"^^xsd:string ;
+    aryx:phase "Middle Overs"^^xsd:string ;
+    aryx:runs_scored "12"^^xsd:string ;
+    aryx:source "csv:match_deliveries:46299f7dc7da07d1" ;
+    aryx:venue_name "Narendra Modi Stadium"^^xsd:string .
+
+ent:64 a owl:NamedIndividual,
+        aryx:MatchDelivery ;
+    rdfs:label "Middle Overs" ;
+    aryx:BATTED_BY ent:55 ;
+    aryx:BOWLED_BY ent:57 ;
+    aryx:IN_MATCH ent:78 ;
+    aryx:MATCHDELIVERY_PITCHREPORT ent:65 ;
+    aryx:PITCH_REPORT_FOR ent:72 ;
+    aryx:PLAYED_AT ent:72 ;
+    aryx:balls_faced "14"^^xsd:string ;
+    aryx:batter_name "V. Kohli"^^xsd:string ;
+    aryx:bowler_name "Rashid Khan"^^xsd:string ;
+    aryx:dismissals "0"^^xsd:string ;
+    aryx:match_id "M104"^^xsd:string ;
+    aryx:phase "Middle Overs"^^xsd:string ;
+    aryx:runs_scored "11"^^xsd:string ;
+    aryx:source "csv:match_deliveries:9146bf699bae981d" ;
+    aryx:venue_name "M. A. Chidambaram Stadium"^^xsd:string .
+
+<https://cricket-aryx.open/ontology/ontology> a owl:Ontology .
+
+aryx:BATTED_BY a owl:ObjectProperty ;
+    rdfs:label "BATTED_BY" .
+
+aryx:BOWLED_BY a owl:ObjectProperty ;
+    rdfs:label "BOWLED_BY" .
+
+aryx:FAVORS_BOWLER a owl:ObjectProperty ;
+    rdfs:label "FAVORS_BOWLER" .
+
+aryx:IN_MATCH a owl:ObjectProperty ;
+    rdfs:label "IN_MATCH" .
+
+aryx:MATCHDELIVERY_PITCHREPORT a owl:ObjectProperty ;
+    rdfs:label "MATCHDELIVERY_PITCHREPORT" .
+
+aryx:MENTIONS_PLAYER a owl:ObjectProperty ;
+    rdfs:label "MENTIONS_PLAYER" .
+
+aryx:PITCH_REPORT_FOR a owl:ObjectProperty ;
+    rdfs:label "PITCH_REPORT_FOR" .
+
+aryx:PLAYED_AT a owl:ObjectProperty ;
+    rdfs:label "PLAYED_AT" .
+
+aryx:PLAYED_FOR a owl:ObjectProperty ;
+    rdfs:label "PLAYED_FOR" .
+
+aryx:auction_price_cr a owl:DatatypeProperty ;
+    rdfs:label "auction_price_cr" ;
+    rdfs:domain aryx:Player .
+
+aryx:balls_faced a owl:DatatypeProperty ;
+    rdfs:label "balls_faced" ;
+    rdfs:domain aryx:MatchDelivery .
+
+aryx:batter_name a owl:DatatypeProperty ;
+    rdfs:label "batter_name" ;
+    rdfs:domain aryx:MatchDelivery .
+
+aryx:batting_style a owl:DatatypeProperty ;
+    rdfs:label "batting_style" ;
+    rdfs:domain aryx:Player .
+
+aryx:bowler_name a owl:DatatypeProperty ;
+    rdfs:label "bowler_name" ;
+    rdfs:domain aryx:MatchDelivery .
+
+aryx:bowling_style a owl:DatatypeProperty ;
+    rdfs:label "bowling_style" ;
+    rdfs:domain aryx:Player .
+
+aryx:city a owl:DatatypeProperty ;
+    rdfs:label "city" ;
+    rdfs:domain aryx:PitchReport .
+
+aryx:dismissals a owl:DatatypeProperty ;
+    rdfs:label "dismissals" ;
+    rdfs:domain aryx:MatchDelivery .
+
+aryx:franchise a owl:DatatypeProperty ;
+    rdfs:label "franchise" ;
+    rdfs:domain aryx:Player .
+
+aryx:full_name a owl:DatatypeProperty ;
+    rdfs:label "full_name" ;
+    rdfs:domain aryx:Player .
+
+aryx:match_id a owl:DatatypeProperty ;
+    rdfs:label "match_id" ;
+    rdfs:domain aryx:MatchDelivery .
+
+aryx:name a owl:DatatypeProperty ;
+    rdfs:label "name" ;
+    rdfs:domain aryx:Franchise .
+
+aryx:phase a owl:DatatypeProperty ;
+    rdfs:label "phase" ;
+    rdfs:domain aryx:MatchDelivery .
+
+aryx:player_id a owl:DatatypeProperty ;
+    rdfs:label "player_id" ;
+    rdfs:domain aryx:Player .
+
+aryx:report_id a owl:DatatypeProperty ;
+    rdfs:label "report_id" ;
+    rdfs:domain aryx:PitchReport .
+
+aryx:role a owl:DatatypeProperty ;
+    rdfs:label "role" ;
+    rdfs:domain aryx:Player .
+
+aryx:runs_scored a owl:DatatypeProperty ;
+    rdfs:label "runs_scored" ;
+    rdfs:domain aryx:MatchDelivery .
+
+aryx:season a owl:DatatypeProperty ;
+    rdfs:label "season" ;
+    rdfs:domain aryx:PitchReport .
+
+aryx:source_column a owl:DatatypeProperty ;
+    rdfs:label "source_column" ;
+    rdfs:domain aryx:Franchise .
+
+aryx:surface a owl:DatatypeProperty ;
+    rdfs:label "surface" ;
+    rdfs:domain aryx:PitchReport .
+
+aryx:tactical_note a owl:DatatypeProperty ;
+    rdfs:label "tactical_note" ;
+    rdfs:domain aryx:PitchReport .
+
+aryx:type a owl:DatatypeProperty ;
+    rdfs:label "type" ;
+    rdfs:domain aryx:Franchise .
+
+aryx:venue_alias a owl:DatatypeProperty ;
+    rdfs:label "venue_alias" ;
+    rdfs:domain aryx:PitchReport .
+
+aryx:venue_name a owl:DatatypeProperty ;
+    rdfs:label "venue_name" ;
+    rdfs:domain aryx:PitchReport .
+
+ent:66 a owl:NamedIndividual,
+        aryx:PitchReport ;
+    rdfs:label "Mumbai" ;
+    aryx:MENTIONS_PLAYER ent:56,
+        ent:58 ;
+    aryx:city "Mumbai"^^xsd:string ;
+    aryx:report_id "PR002"^^xsd:string ;
+    aryx:season "IPL 2026"^^xsd:string ;
+    aryx:source "json:venue_pitch_reports:463638419a27ff67" ;
+    aryx:surface "True bounce with short square boundaries. Heavy evening dew favors chasing teams in the Death Overs (Overs 16-20)."^^xsd:string ;
+    aryx:tactical_note "Fast bowlers with yorker accuracy like Jasprit Bumrah are critical in the death overs to restrict finishers like MS Dhoni."^^xsd:string ;
+    aryx:venue_alias "Mumbai"^^xsd:string ;
+    aryx:venue_name "Wankhede Stadium"^^xsd:string .
+
+ent:67 a owl:NamedIndividual,
+        aryx:PitchReport ;
+    rdfs:label "Ahmedabad" ;
+    aryx:city "Ahmedabad"^^xsd:string ;
+    aryx:report_id "PR003"^^xsd:string ;
+    aryx:season "IPL 2026"^^xsd:string ;
+    aryx:source "json:venue_pitch_reports:d39106e9ad172991" ;
+    aryx:surface "Balanced black-soil track with large straight boundaries. Rewards disciplined wrist-spin in the middle phase."^^xsd:string ;
+    aryx:tactical_note "Rewards disciplined wrist-spin in the middle phase."^^xsd:string ;
+    aryx:venue_alias "Ahmedabad"^^xsd:string ;
+    aryx:venue_name "Narendra Modi Stadium"^^xsd:string .
+
+ent:68 a owl:NamedIndividual,
+        aryx:Franchise ;
+    rdfs:label "Royal Challengers Bengaluru" ;
+    aryx:name "Royal Challengers Bengaluru"^^xsd:string ;
+    aryx:source "dimension:Franchise:Franchise:0" ;
+    aryx:source_column "franchise"^^xsd:string ;
+    aryx:type "Franchise"^^xsd:string .
+
+ent:69 a owl:NamedIndividual,
+        aryx:Franchise ;
+    rdfs:label "Mumbai Indians" ;
+    aryx:name "Mumbai Indians"^^xsd:string ;
+    aryx:source "dimension:Franchise:Franchise:1" ;
+    aryx:source_column "franchise"^^xsd:string ;
+    aryx:type "Franchise"^^xsd:string .
+
+ent:70 a owl:NamedIndividual,
+        aryx:Franchise ;
+    rdfs:label "Gujarat Titans" ;
+    aryx:name "Gujarat Titans"^^xsd:string ;
+    aryx:source "dimension:Franchise:Franchise:2" ;
+    aryx:source_column "franchise"^^xsd:string ;
+    aryx:type "Franchise"^^xsd:string .
+
+ent:76 a owl:NamedIndividual,
+        aryx:Match ;
+    rdfs:label "M102" ;
+    aryx:name "M102"^^xsd:string ;
+    aryx:source "dimension:Match:Match:1" ;
+    aryx:source_column "match_id"^^xsd:string ;
+    aryx:type "Match"^^xsd:string .
+
+ent:77 a owl:NamedIndividual,
+        aryx:Match ;
+    rdfs:label "M103" ;
+    aryx:name "M103"^^xsd:string ;
+    aryx:source "dimension:Match:Match:2" ;
+    aryx:source_column "match_id"^^xsd:string ;
+    aryx:type "Match"^^xsd:string .
+
+ent:78 a owl:NamedIndividual,
+        aryx:Match ;
+    rdfs:label "M104" ;
+    aryx:name "M104"^^xsd:string ;
+    aryx:source "dimension:Match:Match:3" ;
+    aryx:source_column "match_id"^^xsd:string ;
+    aryx:type "Match"^^xsd:string .
+
+ent:58 a owl:NamedIndividual,
+        aryx:Player ;
+    rdfs:label "MS Dhoni" ;
+    aryx:PLAYED_FOR ent:71 ;
+    aryx:auction_price_cr "4.0"^^xsd:string ;
+    aryx:batting_style "Right-hand bat"^^xsd:string ;
+    aryx:bowling_style "Right-arm medium"^^xsd:string ;
+    aryx:franchise "Chennai Super Kings"^^xsd:string ;
+    aryx:full_name "MS Dhoni"^^xsd:string ;
+    aryx:player_id "P004"^^xsd:string ;
+    aryx:role "Wicketkeeper"^^xsd:string ;
+    aryx:source "csv:players_auction:a05685272ba7b704",
+        "dimension:Player:Player:1" .
+
+ent:59 a owl:NamedIndividual,
+        aryx:Player ;
+    rdfs:label "Ravindra Jadeja" ;
+    aryx:PLAYED_FOR ent:71 ;
+    aryx:auction_price_cr "18.0"^^xsd:string ;
+    aryx:batting_style "Left-hand bat"^^xsd:string ;
+    aryx:bowling_style "Slow left-arm orthodox"^^xsd:string ;
+    aryx:franchise "Chennai Super Kings"^^xsd:string ;
+    aryx:full_name "Ravindra Jadeja"^^xsd:string ;
+    aryx:player_id "P005"^^xsd:string ;
+    aryx:role "All-rounder"^^xsd:string ;
+    aryx:source "csv:players_auction:45f64cbe71083dff",
+        "dimension:Player:Player:1" .
+
+ent:71 a owl:NamedIndividual,
+        aryx:Franchise ;
+    rdfs:label "Chennai Super Kings" ;
+    aryx:name "Chennai Super Kings"^^xsd:string ;
+    aryx:source "dimension:Franchise:Franchise:3" ;
+    aryx:source_column "franchise"^^xsd:string ;
+    aryx:type "Franchise"^^xsd:string .
+
+ent:73 a owl:NamedIndividual,
+        aryx:Venue ;
+    rdfs:label "Wankhede Stadium" ;
+    aryx:name "Wankhede Stadium"^^xsd:string ;
+    aryx:source "dimension:Venue:Venue:1" ;
+    aryx:source_column "venue_name"^^xsd:string ;
+    aryx:type "Venue"^^xsd:string .
+
+ent:74 a owl:NamedIndividual,
+        aryx:Venue ;
+    rdfs:label "Narendra Modi Stadium" ;
+    aryx:name "Narendra Modi Stadium"^^xsd:string ;
+    aryx:source "dimension:Venue:Venue:2" ;
+    aryx:source_column "venue_name"^^xsd:string ;
+    aryx:type "Venue"^^xsd:string .
+
+ent:75 a owl:NamedIndividual,
+        aryx:Match ;
+    rdfs:label "M101" ;
+    aryx:name "M101"^^xsd:string ;
+    aryx:source "dimension:Match:Match:0" ;
+    aryx:source_column "match_id"^^xsd:string ;
+    aryx:type "Match"^^xsd:string .
+
+ent:56 a owl:NamedIndividual,
+        aryx:Player ;
+    rdfs:label "Jasprit Bumrah" ;
+    aryx:PLAYED_FOR ent:69 ;
+    aryx:auction_price_cr "18.0"^^xsd:string ;
+    aryx:batting_style "Right-hand bat"^^xsd:string ;
+    aryx:bowling_style "Right-arm fast"^^xsd:string ;
+    aryx:franchise "Mumbai Indians"^^xsd:string ;
+    aryx:full_name "Jasprit Bumrah"^^xsd:string ;
+    aryx:player_id "P002"^^xsd:string ;
+    aryx:role "Bowler"^^xsd:string ;
+    aryx:source "csv:players_auction:da944e5592b5a955",
+        "dimension:Player:Player:0" .
+
+ent:57 a owl:NamedIndividual,
+        aryx:Player ;
+    rdfs:label "Rashid Khan" ;
+    aryx:PLAYED_FOR ent:70 ;
+    aryx:auction_price_cr "18.0"^^xsd:string ;
+    aryx:batting_style "Right-hand bat"^^xsd:string ;
+    aryx:bowling_style "Legbreak googly"^^xsd:string ;
+    aryx:franchise "Gujarat Titans"^^xsd:string ;
+    aryx:full_name "Rashid Khan"^^xsd:string ;
+    aryx:player_id "P003"^^xsd:string ;
+    aryx:role "All-rounder"^^xsd:string ;
+    aryx:source "csv:players_auction:1ba1a6339fc5e37f",
+        "dimension:Player:Player:2" .
+
+ent:65 a owl:NamedIndividual,
+        aryx:PitchReport ;
+    rdfs:label "Chennai" ;
+    aryx:FAVORS_BOWLER ent:57,
+        ent:59 ;
+    aryx:city "Chennai"^^xsd:string ;
+    aryx:report_id "PR001"^^xsd:string ;
+    aryx:season "IPL 2026"^^xsd:string ;
+    aryx:source "json:venue_pitch_reports:209b15a757441f97" ;
+    aryx:surface "Dry red-soil pitch offering significant grip and turn for spin bowlers during the Middle Overs (Overs 7-15)."^^xsd:string ;
+    aryx:tactical_note "Slow left-arm orthodox and leg-spinners (such as Ravindra Jadeja and Rashid Khan) have a 18% lower economy rate here compared to the tournament average. High-scoring Powerplays are difficult against express pace."^^xsd:string ;
+    aryx:venue_alias "Chepauk, Chennai"^^xsd:string ;
+    aryx:venue_name "M. A. Chidambaram Stadium"^^xsd:string .
+
+aryx:Venue a owl:Class ;
+    rdfs:label "Venue" .
+
+ent:55 a owl:NamedIndividual,
+        aryx:Player ;
+    rdfs:label "Virat Kohli" ;
+    aryx:PLAYED_FOR ent:68 ;
+    aryx:auction_price_cr "21.0"^^xsd:string ;
+    aryx:batting_style "Right-hand bat"^^xsd:string ;
+    aryx:bowling_style "Right-arm medium"^^xsd:string ;
+    aryx:franchise "Royal Challengers Bengaluru"^^xsd:string ;
+    aryx:full_name "Virat Kohli"^^xsd:string ;
+    aryx:player_id "P001"^^xsd:string ;
+    aryx:role "Batter"^^xsd:string ;
+    aryx:source "csv:players_auction:cbcc0a87a8fb5bdb",
+        "dimension:Player:Player:0",
+        "dimension:Player:Player:2" .
+
+aryx:Match a owl:Class ;
+    rdfs:label "Match" .
+
+ent:72 a owl:NamedIndividual,
+        aryx:Venue ;
+    rdfs:label "M. A. Chidambaram Stadium" ;
+    aryx:name "M. A. Chidambaram Stadium"^^xsd:string ;
+    aryx:source "dimension:Venue:Venue:0" ;
+    aryx:source_column "venue_name"^^xsd:string ;
+    aryx:type "Venue"^^xsd:string .
+
+aryx:Franchise a owl:Class ;
+    rdfs:label "Franchise" .
+
+aryx:PitchReport a owl:Class ;
+    rdfs:label "PitchReport" .
+
+aryx:MatchDelivery a owl:Class ;
+    rdfs:label "MatchDelivery" .
+
+aryx:Player a owl:Class ;
+    rdfs:label "Player" .
+

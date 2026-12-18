@@ -1,0 +1,20 @@
+{
+  "domain": "IPL Cricket Scouting, Matchups, and Venue Pitch Analytics",
+  "aim": "Link player auction metadata, ball-by-ball matchup logs (with abbreviated player names), and venue pitch scouting reports into one resolved cricket knowledge graph with full provenance.",
+  "objectives": [
+    "Resolve abbreviated and duplicate player names across sources into canonical golden Player entities",
+    "Connect players to IPL franchises, auction values, roles, and batting/bowling styles",
+    "Link match delivery matchups to venues, matches, batters, and bowlers",
+    "Connect venue pitch scouting reports to canonical venues and favored players"
+  ],
+  "scope": "IN: IPL Players, Franchises, Matches, MatchDeliveries, Venues, PitchReports. OUT: Unrelated sports or unverified rumors.",
+  "roles": [
+    "Cricket Analyst — analyze phase-wise matchups and venue pitch advantages",
+    "Scouting & Auction Director — evaluate player value and tactical venue fit"
+  ],
+  "questions": [
+    "How has Virat Kohli performed against spin bowlers at M. A. Chidambaram Stadium, and why does the pitch favor those bowlers?",
+    "Compare Jasprit Bumrah's matchup against Virat Kohli and MS Dhoni, including their franchise and auction value.",
+    "Which players in our dataset are best suited for Middle Overs at M. A. Chidambaram Stadium (Chepauk) based on both pitch reports and bowling style?"
+  ]
+}

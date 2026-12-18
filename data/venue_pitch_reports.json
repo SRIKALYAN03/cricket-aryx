@@ -1,0 +1,29 @@
+[
+  {
+    "report_id": "PR001",
+    "venue_name": "M. A. Chidambaram Stadium",
+    "venue_alias": "Chepauk, Chennai",
+    "city": "Chennai",
+    "season": "IPL 2026",
+    "surface": "Dry red-soil pitch offering significant grip and turn for spin bowlers during the Middle Overs (Overs 7-15).",
+    "tactical_note": "Slow left-arm orthodox and leg-spinners (such as Ravindra Jadeja and Rashid Khan) have a 18% lower economy rate here compared to the tournament average. High-scoring Powerplays are difficult against express pace."
+  },
+  {
+    "report_id": "PR002",
+    "venue_name": "Wankhede Stadium",
+    "venue_alias": "Mumbai",
+    "city": "Mumbai",
+    "season": "IPL 2026",
+    "surface": "True bounce with short square boundaries. Heavy evening dew favors chasing teams in the Death Overs (Overs 16-20).",
+    "tactical_note": "Fast bowlers with yorker accuracy like Jasprit Bumrah are critical in the death overs to restrict finishers like MS Dhoni."
+  },
+  {
+    "report_id": "PR003",
+    "venue_name": "Narendra Modi Stadium",
+    "venue_alias": "Ahmedabad",
+    "city": "Ahmedabad",
+    "season": "IPL 2026",
+    "surface": "Balanced black-soil track with large straight boundaries. Rewards disciplined wrist-spin in the middle phase.",
+    "tactical_note": "Rewards disciplined wrist-spin in the middle phase."
+  }
+]

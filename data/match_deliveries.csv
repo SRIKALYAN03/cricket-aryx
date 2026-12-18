@@ -1,0 +1,6 @@
+match_id,venue_name,phase,batter_name,bowler_name,balls_faced,runs_scored,dismissals
+M101,M. A. Chidambaram Stadium,Powerplay,V. Kohli,J. Bumrah,12,14,1
+M101,M. A. Chidambaram Stadium,Middle Overs,V. Kohli,R. Jadeja,18,16,0
+M102,Wankhede Stadium,Death Overs,M. S. Dhoni,J. Bumrah,10,19,1
+M103,Narendra Modi Stadium,Middle Overs,Virat Kohli,Rashid Khan,15,12,1
+M104,M. A. Chidambaram Stadium,Middle Overs,V. Kohli,Rashid Khan,14,11,0

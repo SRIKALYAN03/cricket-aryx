@@ -1,0 +1,5 @@
+.mcp_config.local.json
+.workspace_state.json
+__pycache__/
+*.pyc
+benchmarks/latest_results.json

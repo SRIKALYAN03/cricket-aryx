@@ -1,0 +1,6 @@
+player_id,full_name,franchise,role,batting_style,bowling_style,auction_price_cr
+P001,Virat Kohli,Royal Challengers Bengaluru,Batter,Right-hand bat,Right-arm medium,21.0
+P002,Jasprit Bumrah,Mumbai Indians,Bowler,Right-hand bat,Right-arm fast,18.0
+P003,Rashid Khan,Gujarat Titans,All-rounder,Right-hand bat,Legbreak googly,18.0
+P004,MS Dhoni,Chennai Super Kings,Wicketkeeper,Right-hand bat,Right-arm medium,4.0
+P005,Ravindra Jadeja,Chennai Super Kings,All-rounder,Left-hand bat,Slow left-arm orthodox,18.0
