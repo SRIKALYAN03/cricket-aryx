@@ -1,0 +1,11 @@
+.git/
+.github/
+.env*
+.mcp_config.local.json
+.workspace_state.json
+.venv/
+venv/
+__pycache__/
+*.pyc
+.cache/
+benchmarks/

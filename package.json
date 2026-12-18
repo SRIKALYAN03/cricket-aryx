@@ -1,0 +1,12 @@
+{
+  "name": "cricket-aryx-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zero-Docker Cricket-on-Aryx Studio web server for Google Cloud Run",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

@@ -1,5 +1,6 @@
 .mcp_config.local.json
 .workspace_state.json
+.firebaserc
 __pycache__/
 *.pyc
 benchmarks/latest_results.json
