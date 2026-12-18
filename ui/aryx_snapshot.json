@@ -1,0 +1,1524 @@
+{
+  "meta": {
+    "workspace_id": 4,
+    "workspace_name": "Cricket Analytics",
+    "exported_from": "Aryx Lite (Postgres + pgvector)",
+    "model": "qwen2.5:3b (local Ollama, $0 API cost)"
+  },
+  "summary": {
+    "total_entities": 24,
+    "type_count": 6,
+    "types": [
+      {
+        "name": "Player",
+        "count": 5
+      },
+      {
+        "name": "MatchDelivery",
+        "count": 5
+      },
+      {
+        "name": "Franchise",
+        "count": 4
+      },
+      {
+        "name": "Match",
+        "count": 4
+      },
+      {
+        "name": "PitchReport",
+        "count": 3
+      },
+      {
+        "name": "Venue",
+        "count": 3
+      }
+    ],
+    "sources": [
+      {
+        "source": "dimension.Player",
+        "count": 6
+      },
+      {
+        "source": "csv.players_auction",
+        "count": 5
+      },
+      {
+        "source": "csv.match_deliveries",
+        "count": 5
+      },
+      {
+        "source": "dimension.Franchise",
+        "count": 4
+      },
+      {
+        "source": "dimension.Match",
+        "count": 4
+      },
+      {
+        "source": "json.venue_pitch_reports",
+        "count": 3
+      },
+      {
+        "source": "dimension.Venue",
+        "count": 3
+      }
+    ],
+    "source_records": 30,
+    "duplicates_merged": 6
+  },
+  "entities": [
+    {
+      "id": 55,
+      "type": "Player",
+      "name": "Virat Kohli",
+      "attributes": {
+        "role": "Batter",
+        "franchise": "Royal Challengers Bengaluru",
+        "full_name": "Virat Kohli",
+        "player_id": "P001",
+        "batting_style": "Right-hand bat",
+        "bowling_style": "Right-arm medium",
+        "auction_price_cr": "21.0"
+      },
+      "sources": [
+        {
+          "system": "csv",
+          "dataset": "players_auction",
+          "record_id": "cbcc0a87a8fb5bdb"
+        },
+        {
+          "system": "dimension",
+          "dataset": "Player",
+          "record_id": "Player:0"
+        },
+        {
+          "system": "dimension",
+          "dataset": "Player",
+          "record_id": "Player:2"
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "type": "Player",
+      "name": "Jasprit Bumrah",
+      "attributes": {
+        "role": "Bowler",
+        "franchise": "Mumbai Indians",
+        "full_name": "Jasprit Bumrah",
+        "player_id": "P002",
+        "batting_style": "Right-hand bat",
+        "bowling_style": "Right-arm fast",
+        "auction_price_cr": "18.0"
+      },
+      "sources": [
+        {
+          "system": "csv",
+          "dataset": "players_auction",
+          "record_id": "da944e5592b5a955"
+        },
+        {
+          "system": "dimension",
+          "dataset": "Player",
+          "record_id": "Player:0"
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "type": "Player",
+      "name": "Rashid Khan",
+      "attributes": {
+        "role": "All-rounder",
+        "franchise": "Gujarat Titans",
+        "full_name": "Rashid Khan",
+        "player_id": "P003",
+        "batting_style": "Right-hand bat",
+        "bowling_style": "Legbreak googly",
+        "auction_price_cr": "18.0"
+      },
+      "sources": [
+        {
+          "system": "csv",
+          "dataset": "players_auction",
+          "record_id": "1ba1a6339fc5e37f"
+        },
+        {
+          "system": "dimension",
+          "dataset": "Player",
+          "record_id": "Player:2"
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "type": "Player",
+      "name": "MS Dhoni",
+      "attributes": {
+        "role": "Wicketkeeper",
+        "franchise": "Chennai Super Kings",
+        "full_name": "MS Dhoni",
+        "player_id": "P004",
+        "batting_style": "Right-hand bat",
+        "bowling_style": "Right-arm medium",
+        "auction_price_cr": "4.0"
+      },
+      "sources": [
+        {
+          "system": "csv",
+          "dataset": "players_auction",
+          "record_id": "a05685272ba7b704"
+        },
+        {
+          "system": "dimension",
+          "dataset": "Player",
+          "record_id": "Player:1"
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "type": "Player",
+      "name": "Ravindra Jadeja",
+      "attributes": {
+        "role": "All-rounder",
+        "franchise": "Chennai Super Kings",
+        "full_name": "Ravindra Jadeja",
+        "player_id": "P005",
+        "batting_style": "Left-hand bat",
+        "bowling_style": "Slow left-arm orthodox",
+        "auction_price_cr": "18.0"
+      },
+      "sources": [
+        {
+          "system": "csv",
+          "dataset": "players_auction",
+          "record_id": "45f64cbe71083dff"
+        },
+        {
+          "system": "dimension",
+          "dataset": "Player",
+          "record_id": "Player:1"
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "type": "MatchDelivery",
+      "name": "V. Kohli",
+      "attributes": {
+        "phase": "Powerplay",
+        "match_id": "M101",
+        "dismissals": "1",
+        "venue_name": "M. A. Chidambaram Stadium",
+        "balls_faced": "12",
+        "batter_name": "V. Kohli",
+        "bowler_name": "J. Bumrah",
+        "runs_scored": "14"
+      },
+      "sources": [
+        {
+          "system": "csv",
+          "dataset": "match_deliveries",
+          "record_id": "73c9d7edbca19429"
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "type": "MatchDelivery",
+      "name": "V. Kohli",
+      "attributes": {
+        "phase": "Middle Overs",
+        "match_id": "M101",
+        "dismissals": "0",
+        "venue_name": "M. A. Chidambaram Stadium",
+        "balls_faced": "18",
+        "batter_name": "V. Kohli",
+        "bowler_name": "R. Jadeja",
+        "runs_scored": "16"
+      },
+      "sources": [
+        {
+          "system": "csv",
+          "dataset": "match_deliveries",
+          "record_id": "a4bdfba3650ec26b"
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "type": "MatchDelivery",
+      "name": "M. S. Dhoni",
+      "attributes": {
+        "phase": "Death Overs",
+        "match_id": "M102",
+        "dismissals": "1",
+        "venue_name": "Wankhede Stadium",
+        "balls_faced": "10",
+        "batter_name": "M. S. Dhoni",
+        "bowler_name": "J. Bumrah",
+        "runs_scored": "19"
+      },
+      "sources": [
+        {
+          "system": "csv",
+          "dataset": "match_deliveries",
+          "record_id": "3b52d884c44445a1"
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "type": "MatchDelivery",
+      "name": "Virat Kohli",
+      "attributes": {
+        "phase": "Middle Overs",
+        "match_id": "M103",
+        "dismissals": "1",
+        "venue_name": "Narendra Modi Stadium",
+        "balls_faced": "15",
+        "batter_name": "Virat Kohli",
+        "bowler_name": "Rashid Khan",
+        "runs_scored": "12"
+      },
+      "sources": [
+        {
+          "system": "csv",
+          "dataset": "match_deliveries",
+          "record_id": "46299f7dc7da07d1"
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "type": "MatchDelivery",
+      "name": "V. Kohli",
+      "attributes": {
+        "phase": "Middle Overs",
+        "match_id": "M104",
+        "dismissals": "0",
+        "venue_name": "M. A. Chidambaram Stadium",
+        "balls_faced": "14",
+        "batter_name": "V. Kohli",
+        "bowler_name": "Rashid Khan",
+        "runs_scored": "11"
+      },
+      "sources": [
+        {
+          "system": "csv",
+          "dataset": "match_deliveries",
+          "record_id": "9146bf699bae981d"
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "type": "PitchReport",
+      "name": "M. A. Chidambaram Stadium",
+      "attributes": {
+        "city": "Chennai",
+        "season": "IPL 2026",
+        "surface": "Dry red-soil pitch offering significant grip and turn for spin bowlers during the Middle Overs (Overs 7-15).",
+        "report_id": "PR001",
+        "venue_name": "M. A. Chidambaram Stadium",
+        "venue_alias": "Chepauk, Chennai",
+        "tactical_note": "Slow left-arm orthodox and leg-spinners (such as Ravindra Jadeja and Rashid Khan) have a 18% lower economy rate here compared to the tournament average. High-scoring Powerplays are difficult against express pace."
+      },
+      "sources": [
+        {
+          "system": "json",
+          "dataset": "venue_pitch_reports",
+          "record_id": "209b15a757441f97"
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "type": "PitchReport",
+      "name": "Wankhede Stadium",
+      "attributes": {
+        "city": "Mumbai",
+        "season": "IPL 2026",
+        "surface": "True bounce with short square boundaries. Heavy evening dew favors chasing teams in the Death Overs (Overs 16-20).",
+        "report_id": "PR002",
+        "venue_name": "Wankhede Stadium",
+        "venue_alias": "Mumbai",
+        "tactical_note": "Fast bowlers with yorker accuracy like Jasprit Bumrah are critical in the death overs to restrict finishers like MS Dhoni."
+      },
+      "sources": [
+        {
+          "system": "json",
+          "dataset": "venue_pitch_reports",
+          "record_id": "463638419a27ff67"
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "type": "PitchReport",
+      "name": "Narendra Modi Stadium",
+      "attributes": {
+        "city": "Ahmedabad",
+        "season": "IPL 2026",
+        "surface": "Balanced black-soil track with large straight boundaries. Rewards disciplined wrist-spin in the middle phase.",
+        "report_id": "PR003",
+        "venue_name": "Narendra Modi Stadium",
+        "venue_alias": "Ahmedabad",
+        "tactical_note": "Rewards disciplined wrist-spin in the middle phase."
+      },
+      "sources": [
+        {
+          "system": "json",
+          "dataset": "venue_pitch_reports",
+          "record_id": "d39106e9ad172991"
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "type": "Franchise",
+      "name": "Royal Challengers Bengaluru",
+      "attributes": {
+        "name": "Royal Challengers Bengaluru",
+        "type": "Franchise",
+        "source_column": "franchise"
+      },
+      "sources": [
+        {
+          "system": "dimension",
+          "dataset": "Franchise",
+          "record_id": "Franchise:0"
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "type": "Franchise",
+      "name": "Mumbai Indians",
+      "attributes": {
+        "name": "Mumbai Indians",
+        "type": "Franchise",
+        "source_column": "franchise"
+      },
+      "sources": [
+        {
+          "system": "dimension",
+          "dataset": "Franchise",
+          "record_id": "Franchise:1"
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "type": "Franchise",
+      "name": "Gujarat Titans",
+      "attributes": {
+        "name": "Gujarat Titans",
+        "type": "Franchise",
+        "source_column": "franchise"
+      },
+      "sources": [
+        {
+          "system": "dimension",
+          "dataset": "Franchise",
+          "record_id": "Franchise:2"
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "type": "Franchise",
+      "name": "Chennai Super Kings",
+      "attributes": {
+        "name": "Chennai Super Kings",
+        "type": "Franchise",
+        "source_column": "franchise"
+      },
+      "sources": [
+        {
+          "system": "dimension",
+          "dataset": "Franchise",
+          "record_id": "Franchise:3"
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "type": "Venue",
+      "name": "M. A. Chidambaram Stadium",
+      "attributes": {
+        "name": "M. A. Chidambaram Stadium",
+        "type": "Venue",
+        "source_column": "venue_name"
+      },
+      "sources": [
+        {
+          "system": "dimension",
+          "dataset": "Venue",
+          "record_id": "Venue:0"
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "type": "Venue",
+      "name": "Wankhede Stadium",
+      "attributes": {
+        "name": "Wankhede Stadium",
+        "type": "Venue",
+        "source_column": "venue_name"
+      },
+      "sources": [
+        {
+          "system": "dimension",
+          "dataset": "Venue",
+          "record_id": "Venue:1"
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "type": "Venue",
+      "name": "Narendra Modi Stadium",
+      "attributes": {
+        "name": "Narendra Modi Stadium",
+        "type": "Venue",
+        "source_column": "venue_name"
+      },
+      "sources": [
+        {
+          "system": "dimension",
+          "dataset": "Venue",
+          "record_id": "Venue:2"
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "type": "Match",
+      "name": "M101",
+      "attributes": {
+        "name": "M101",
+        "type": "Match",
+        "source_column": "match_id"
+      },
+      "sources": [
+        {
+          "system": "dimension",
+          "dataset": "Match",
+          "record_id": "Match:0"
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "type": "Match",
+      "name": "M102",
+      "attributes": {
+        "name": "M102",
+        "type": "Match",
+        "source_column": "match_id"
+      },
+      "sources": [
+        {
+          "system": "dimension",
+          "dataset": "Match",
+          "record_id": "Match:1"
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "type": "Match",
+      "name": "M103",
+      "attributes": {
+        "name": "M103",
+        "type": "Match",
+        "source_column": "match_id"
+      },
+      "sources": [
+        {
+          "system": "dimension",
+          "dataset": "Match",
+          "record_id": "Match:2"
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "type": "Match",
+      "name": "M104",
+      "attributes": {
+        "name": "M104",
+        "type": "Match",
+        "source_column": "match_id"
+      },
+      "sources": [
+        {
+          "system": "dimension",
+          "dataset": "Match",
+          "record_id": "Match:3"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source": 55,
+      "target": 68,
+      "name": "PLAYED_FOR"
+    },
+    {
+      "source": 56,
+      "target": 69,
+      "name": "PLAYED_FOR"
+    },
+    {
+      "source": 57,
+      "target": 70,
+      "name": "PLAYED_FOR"
+    },
+    {
+      "source": 58,
+      "target": 71,
+      "name": "PLAYED_FOR"
+    },
+    {
+      "source": 59,
+      "target": 71,
+      "name": "PLAYED_FOR"
+    },
+    {
+      "source": 60,
+      "target": 55,
+      "name": "BATTED_BY"
+    },
+    {
+      "source": 60,
+      "target": 56,
+      "name": "BOWLED_BY"
+    },
+    {
+      "source": 60,
+      "target": 65,
+      "name": "MATCHDELIVERY_PITCHREPORT"
+    },
+    {
+      "source": 60,
+      "target": 72,
+      "name": "PITCH_REPORT_FOR"
+    },
+    {
+      "source": 60,
+      "target": 72,
+      "name": "PLAYED_AT"
+    },
+    {
+      "source": 60,
+      "target": 75,
+      "name": "IN_MATCH"
+    },
+    {
+      "source": 61,
+      "target": 55,
+      "name": "BATTED_BY"
+    },
+    {
+      "source": 61,
+      "target": 59,
+      "name": "BOWLED_BY"
+    },
+    {
+      "source": 61,
+      "target": 65,
+      "name": "MATCHDELIVERY_PITCHREPORT"
+    },
+    {
+      "source": 61,
+      "target": 72,
+      "name": "PITCH_REPORT_FOR"
+    },
+    {
+      "source": 61,
+      "target": 72,
+      "name": "PLAYED_AT"
+    },
+    {
+      "source": 61,
+      "target": 75,
+      "name": "IN_MATCH"
+    },
+    {
+      "source": 62,
+      "target": 56,
+      "name": "BOWLED_BY"
+    },
+    {
+      "source": 62,
+      "target": 58,
+      "name": "BATTED_BY"
+    },
+    {
+      "source": 62,
+      "target": 66,
+      "name": "MATCHDELIVERY_PITCHREPORT"
+    },
+    {
+      "source": 62,
+      "target": 73,
+      "name": "PITCH_REPORT_FOR"
+    },
+    {
+      "source": 62,
+      "target": 73,
+      "name": "PLAYED_AT"
+    },
+    {
+      "source": 62,
+      "target": 76,
+      "name": "IN_MATCH"
+    },
+    {
+      "source": 63,
+      "target": 55,
+      "name": "BATTED_BY"
+    },
+    {
+      "source": 63,
+      "target": 57,
+      "name": "BOWLED_BY"
+    },
+    {
+      "source": 63,
+      "target": 67,
+      "name": "MATCHDELIVERY_PITCHREPORT"
+    },
+    {
+      "source": 63,
+      "target": 74,
+      "name": "PITCH_REPORT_FOR"
+    },
+    {
+      "source": 63,
+      "target": 74,
+      "name": "PLAYED_AT"
+    },
+    {
+      "source": 63,
+      "target": 77,
+      "name": "IN_MATCH"
+    },
+    {
+      "source": 64,
+      "target": 55,
+      "name": "BATTED_BY"
+    },
+    {
+      "source": 64,
+      "target": 57,
+      "name": "BOWLED_BY"
+    },
+    {
+      "source": 64,
+      "target": 65,
+      "name": "MATCHDELIVERY_PITCHREPORT"
+    },
+    {
+      "source": 64,
+      "target": 72,
+      "name": "PITCH_REPORT_FOR"
+    },
+    {
+      "source": 64,
+      "target": 72,
+      "name": "PLAYED_AT"
+    },
+    {
+      "source": 64,
+      "target": 78,
+      "name": "IN_MATCH"
+    },
+    {
+      "source": 65,
+      "target": 57,
+      "name": "FAVORS_BOWLER"
+    },
+    {
+      "source": 65,
+      "target": 59,
+      "name": "FAVORS_BOWLER"
+    },
+    {
+      "source": 66,
+      "target": 56,
+      "name": "MENTIONS_PLAYER"
+    },
+    {
+      "source": 66,
+      "target": 58,
+      "name": "MENTIONS_PLAYER"
+    }
+  ],
+  "corrections": [
+    {
+      "id": 20,
+      "kind": "pin_link",
+      "subject": "#66",
+      "object": "#58",
+      "detail": "MENTIONS_PLAYER",
+      "created_at": "2026-12-18 14:36:15.729309+00:00"
+    },
+    {
+      "id": 19,
+      "kind": "pin_link",
+      "subject": "#66",
+      "object": "#56",
+      "detail": "MENTIONS_PLAYER",
+      "created_at": "2026-12-18 14:36:15.687164+00:00"
+    },
+    {
+      "id": 18,
+      "kind": "pin_link",
+      "subject": "#65",
+      "object": "#59",
+      "detail": "FAVORS_BOWLER",
+      "created_at": "2026-12-18 14:36:15.650242+00:00"
+    },
+    {
+      "id": 17,
+      "kind": "pin_link",
+      "subject": "#65",
+      "object": "#57",
+      "detail": "FAVORS_BOWLER",
+      "created_at": "2026-12-18 14:36:15.616461+00:00"
+    },
+    {
+      "id": 16,
+      "kind": "alias",
+      "subject": "Rashid Khan",
+      "object": "#57",
+      "detail": "alias of #57",
+      "created_at": "2026-12-18 14:36:15.581597+00:00"
+    },
+    {
+      "id": 15,
+      "kind": "alias",
+      "subject": "R. Jadeja",
+      "object": "#59",
+      "detail": "alias of #59",
+      "created_at": "2026-12-18 14:36:15.536514+00:00"
+    },
+    {
+      "id": 14,
+      "kind": "alias",
+      "subject": "J. Bumrah",
+      "object": "#56",
+      "detail": "alias of #56",
+      "created_at": "2026-12-18 14:36:15.494540+00:00"
+    },
+    {
+      "id": 13,
+      "kind": "alias",
+      "subject": "Virat Kohli",
+      "object": "#55",
+      "detail": "alias of #55",
+      "created_at": "2026-12-18 14:36:15.451903+00:00"
+    },
+    {
+      "id": 12,
+      "kind": "alias",
+      "subject": "M. S. Dhoni",
+      "object": "#58",
+      "detail": "alias of #58",
+      "created_at": "2026-12-18 14:36:15.404103+00:00"
+    },
+    {
+      "id": 11,
+      "kind": "alias",
+      "subject": "V. Kohli",
+      "object": "#55",
+      "detail": "alias of #55",
+      "created_at": "2026-12-18 14:36:15.359467+00:00"
+    }
+  ],
+  "adjudications": [
+    {
+      "id": 3,
+      "run_id": 17,
+      "left_record_id": 61,
+      "right_record_id": 62,
+      "score": 0.6086956,
+      "llm_verdict": null,
+      "llm_reason": null,
+      "status": "rejected",
+      "decided_by": "cricket-bootstrap",
+      "decided_at": "2026-12-18T14:36:15.301365Z",
+      "created_at": "2026-12-18T14:36:13.963089Z"
+    }
+  ],
+  "benchmarks": {
+    "workspace_id": 4,
+    "model": "qwen2.5:3b",
+    "benchmarks": [
+      {
+        "question": "How has Virat Kohli performed against spin bowlers at M. A. Chidambaram Stadium, and why does the pitch favor those bowlers?",
+        "multihop_agent": {
+          "answer": "Virat Kohli has performed against spin bowlers at M. A. Chidambaram Stadium with a strike rate of 84.4 in two matches. In the first match, he faced 18 balls from Ravindra Jadeja, a slow left-arm orthodox bowler, scoring 16 runs. In the second match, he faced 14 balls from Rashid Khan, a legbreak googly bowler, scoring 11 runs. \n\nThe pitch at M. A. Chidambaram Stadium does not provide specific details about its surface or tactical notes favoring spin bowlers. However, the fact that both of Kohli's matches against spin bowlers at this venue resulted in low scores (16 and 11 runs) suggests that the pitch may favor spin bowlers due to its conditions. The absence of specific pitch reports does not negate the possibility that the pitch conditions could be conducive to spin bowling.",
+          "citations_count": 11,
+          "aggregate_matchup_totals": {
+            "matchup_rows": 2,
+            "total_balls": 32,
+            "total_runs": 27,
+            "total_dismissals": 0,
+            "overall_strike_rate": 84.4
+          },
+          "citations": [
+            {
+              "entity_id": 55,
+              "entity_name": "Virat Kohli",
+              "entity_type": "Player",
+              "system": "csv",
+              "dataset": "players_auction",
+              "record_id": "cbcc0a87a8fb5bdb"
+            },
+            {
+              "entity_id": 55,
+              "entity_name": "Virat Kohli",
+              "entity_type": "Player",
+              "system": "dimension",
+              "dataset": "Player",
+              "record_id": "Player:0"
+            },
+            {
+              "entity_id": 55,
+              "entity_name": "Virat Kohli",
+              "entity_type": "Player",
+              "system": "dimension",
+              "dataset": "Player",
+              "record_id": "Player:2"
+            },
+            {
+              "entity_id": 61,
+              "entity_name": "M. A. Chidambaram Stadium",
+              "entity_type": "MatchDelivery",
+              "system": "csv",
+              "dataset": "match_deliveries",
+              "record_id": "a4bdfba3650ec26b"
+            },
+            {
+              "entity_id": 59,
+              "entity_name": "Ravindra Jadeja",
+              "entity_type": "Player",
+              "system": "csv",
+              "dataset": "players_auction",
+              "record_id": "45f64cbe71083dff"
+            },
+            {
+              "entity_id": 59,
+              "entity_name": "Ravindra Jadeja",
+              "entity_type": "Player",
+              "system": "dimension",
+              "dataset": "Player",
+              "record_id": "Player:1"
+            },
+            {
+              "entity_id": 72,
+              "entity_name": "M. A. Chidambaram Stadium",
+              "entity_type": "Venue",
+              "system": "dimension",
+              "dataset": "Venue",
+              "record_id": "Venue:0"
+            },
+            {
+              "entity_id": 64,
+              "entity_name": "M. A. Chidambaram Stadium",
+              "entity_type": "MatchDelivery",
+              "system": "csv",
+              "dataset": "match_deliveries",
+              "record_id": "9146bf699bae981d"
+            },
+            {
+              "entity_id": 57,
+              "entity_name": "Rashid Khan",
+              "entity_type": "Player",
+              "system": "csv",
+              "dataset": "players_auction",
+              "record_id": "1ba1a6339fc5e37f"
+            },
+            {
+              "entity_id": 57,
+              "entity_name": "Rashid Khan",
+              "entity_type": "Player",
+              "system": "dimension",
+              "dataset": "Player",
+              "record_id": "Player:2"
+            },
+            {
+              "entity_id": 60,
+              "entity_name": "M. A. Chidambaram Stadium",
+              "entity_type": "MatchDelivery",
+              "system": "csv",
+              "dataset": "match_deliveries",
+              "record_id": "73c9d7edbca19429"
+            }
+          ]
+        },
+        "aryx_accuracy_lab": {
+          "question": "How has Virat Kohli performed against spin bowlers at M. A. Chidambaram Stadium, and why does the pitch favor those bowlers?",
+          "model": "qwen2.5:3b",
+          "on": {
+            "label": "Ontology on",
+            "grounded_in_ontology": true,
+            "answer": "Virat Kohli has played against spin bowlers at M. A. Chidambaram Stadium in the following matches:\n\n- Powerplay phase: 1 delivery (batted by Virat Kohli)\n- Middle Overs phase: 2 deliveries (batted by Virat Kohli)\n\nThe venue, M. A. Chidambaram Stadium, has a PitchReport for the IPL 2026 season, indicating that the pitch favors spin bowlers. This is supported by the fact that all MatchDeliveries at this venue have been played at by spin bowlers (Jasprit Bumrah and Rashid Khan).\n\nRegarding why the pitch favors spin bowlers, the venue's PitchReport for the IPL 2026 season suggests that the pitch conditions are conducive to spin bowling. This could be due to the type of soil or the preparation of the pitch, which might be more suitable for spinners. Spin bowlers often rely on the turn of the ball, which can be influenced by the pitch's texture and moisture content. The fact that all deliveries played at this venue have been bowled by spinners indicates that the conditions at M. A. Chidambaram Stadium are indeed favorable for spin bowling.",
+            "grounding": {
+              "grounded": true,
+              "entity_count": 2,
+              "cited_count": 2,
+              "source_count": 4,
+              "score": 1.0,
+              "citations": [
+                {
+                  "marker": 1,
+                  "entity_id": 55,
+                  "entity_name": "Virat Kohli",
+                  "entity_type": "Player",
+                  "system": "csv",
+                  "dataset": "players_auction",
+                  "record_id": "cbcc0a87a8fb5bdb"
+                },
+                {
+                  "marker": 2,
+                  "entity_id": 55,
+                  "entity_name": "Virat Kohli",
+                  "entity_type": "Player",
+                  "system": "dimension",
+                  "dataset": "Player",
+                  "record_id": "Player:0"
+                },
+                {
+                  "marker": 3,
+                  "entity_id": 55,
+                  "entity_name": "Virat Kohli",
+                  "entity_type": "Player",
+                  "system": "dimension",
+                  "dataset": "Player",
+                  "record_id": "Player:2"
+                },
+                {
+                  "marker": 4,
+                  "entity_id": 72,
+                  "entity_name": "M. A. Chidambaram Stadium",
+                  "entity_type": "Venue",
+                  "system": "dimension",
+                  "dataset": "Venue",
+                  "record_id": "Venue:0"
+                }
+              ],
+              "uncited_entities": []
+            }
+          },
+          "off": {
+            "label": "Ontology off",
+            "grounded_in_ontology": false,
+            "answer": "Virat Kohli has generally struggled against spin bowlers at the M. A. Chidambaram Stadium, which is also known as the Chepauk Oval in Chennai, India. The pitch at this venue is known for its slow bounce and turn, which can make it difficult for batsmen to score runs, especially against spinners. The slow pace of the pitch combined with its tendency to turn sharply can make it challenging for batsmen to play shots, as the ball often moves unpredictably. This makes it particularly difficult for players who rely on their footwork and timing to score runs, such as Virat Kohli, who is known for his aggressive batting style. The conditions at Chepauk Oval often favor spin bowlers, who can exploit the turn and bounce to dismiss batsmen more easily.",
+            "grounding": {
+              "grounded": false,
+              "entity_count": 0,
+              "cited_count": 0,
+              "source_count": 0,
+              "score": 0.0,
+              "citations": [],
+              "uncited_entities": []
+            }
+          },
+          "scorecard": {
+            "grounded": {
+              "on": true,
+              "off": false
+            },
+            "citations": {
+              "on": 4,
+              "off": 0
+            },
+            "source_records": {
+              "on": 4,
+              "off": 0
+            },
+            "evidence_used": {
+              "on": 2,
+              "off": 0
+            }
+          }
+        }
+      },
+      {
+        "question": "Compare Jasprit Bumrah's matchup against Virat Kohli and MS Dhoni, including their franchise and auction value.",
+        "multihop_agent": {
+          "answer": "- **Jasprit Bumrah's Matchups:**\n  - **Virat Kohli:** \n    - Match ID: M101\n    - Venue: M. A. Chidambaram Stadium\n    - Phase: Powerplay\n    - Balls Faced: 12\n    - Runs Scored: 14\n    - Dismissals: 1\n    - Strike Rate: 116.7\n  - **MS Dhoni:** \n    - Match ID: M102\n    - Venue: Wankhede Stadium\n    - Phase: Death Overs\n    - Balls Faced: 10\n    - Runs Scored: 19\n    - Dismissals: 1\n    - Strike Rate: 190.0\n\n- **Franchises:**\n  - **Virat Kohli:** Royal Challengers Bengaluru\n  - **MS Dhoni:** Chennai Super Kings\n  - **Jasprit Bumrah:** Mumbai Indians\n\n- **Auction Values:**\n  - **Virat Kohli:** \u20b921.0 Cr\n  - **MS Dhoni:** \u20b94.0 Cr\n  - **Jasprit Bumrah:** \u20b918.0 Cr",
+          "citations_count": 13,
+          "aggregate_matchup_totals": {
+            "matchup_rows": 2,
+            "total_balls": 22,
+            "total_runs": 33,
+            "total_dismissals": 2,
+            "overall_strike_rate": 150.0
+          },
+          "citations": [
+            {
+              "entity_id": 55,
+              "entity_name": "Virat Kohli",
+              "entity_type": "Player",
+              "system": "csv",
+              "dataset": "players_auction",
+              "record_id": "cbcc0a87a8fb5bdb"
+            },
+            {
+              "entity_id": 55,
+              "entity_name": "Virat Kohli",
+              "entity_type": "Player",
+              "system": "dimension",
+              "dataset": "Player",
+              "record_id": "Player:0"
+            },
+            {
+              "entity_id": 55,
+              "entity_name": "Virat Kohli",
+              "entity_type": "Player",
+              "system": "dimension",
+              "dataset": "Player",
+              "record_id": "Player:2"
+            },
+            {
+              "entity_id": 56,
+              "entity_name": "Jasprit Bumrah",
+              "entity_type": "Player",
+              "system": "csv",
+              "dataset": "players_auction",
+              "record_id": "da944e5592b5a955"
+            },
+            {
+              "entity_id": 56,
+              "entity_name": "Jasprit Bumrah",
+              "entity_type": "Player",
+              "system": "dimension",
+              "dataset": "Player",
+              "record_id": "Player:0"
+            },
+            {
+              "entity_id": 58,
+              "entity_name": "MS Dhoni",
+              "entity_type": "Player",
+              "system": "csv",
+              "dataset": "players_auction",
+              "record_id": "a05685272ba7b704"
+            },
+            {
+              "entity_id": 58,
+              "entity_name": "MS Dhoni",
+              "entity_type": "Player",
+              "system": "dimension",
+              "dataset": "Player",
+              "record_id": "Player:1"
+            },
+            {
+              "entity_id": 60,
+              "entity_name": "M. A. Chidambaram Stadium",
+              "entity_type": "MatchDelivery",
+              "system": "csv",
+              "dataset": "match_deliveries",
+              "record_id": "73c9d7edbca19429"
+            },
+            {
+              "entity_id": 72,
+              "entity_name": "M. A. Chidambaram Stadium",
+              "entity_type": "Venue",
+              "system": "dimension",
+              "dataset": "Venue",
+              "record_id": "Venue:0"
+            },
+            {
+              "entity_id": 62,
+              "entity_name": "Wankhede Stadium",
+              "entity_type": "MatchDelivery",
+              "system": "csv",
+              "dataset": "match_deliveries",
+              "record_id": "3b52d884c44445a1"
+            },
+            {
+              "entity_id": 73,
+              "entity_name": "Wankhede Stadium",
+              "entity_type": "Venue",
+              "system": "dimension",
+              "dataset": "Venue",
+              "record_id": "Venue:1"
+            },
+            {
+              "entity_id": 61,
+              "entity_name": "M. A. Chidambaram Stadium",
+              "entity_type": "MatchDelivery",
+              "system": "csv",
+              "dataset": "match_deliveries",
+              "record_id": "a4bdfba3650ec26b"
+            },
+            {
+              "entity_id": 64,
+              "entity_name": "M. A. Chidambaram Stadium",
+              "entity_type": "MatchDelivery",
+              "system": "csv",
+              "dataset": "match_deliveries",
+              "record_id": "9146bf699bae981d"
+            }
+          ]
+        },
+        "aryx_accuracy_lab": {
+          "question": "Compare Jasprit Bumrah's matchup against Virat Kohli and MS Dhoni, including their franchise and auction value.",
+          "model": "qwen2.5:3b",
+          "on": {
+            "label": "Ontology on",
+            "grounded_in_ontology": true,
+            "answer": "Based on the information provided in the workspace, here is a comparison of Jasprit Bumrah's matchup against Virat Kohli and MS Dhoni, including their franchise and auction value:\n\n### Jasprit Bumrah\n- **Franchise**: Mumbai Indians\n- **Auction Price (CR)**: 18.0\n\n### Virat Kohli\n- **Franchise**: Royal Challengers Bengaluru\n- **Auction Price (CR)**: 21.0\n\n### MS Dhoni\n- **Franchise**: Chennai Super Kings\n- **Auction Price (CR)**: 4.0\n\n### Matchups\n- **Against Virat Kohli**:\n  - Jasprit Bumrah has played 4 MatchDeliveries against Virat Kohli, all of which were in the **Middle Overs** phase.\n  - Jasprit Bumrah bowled **2** times against Virat Kohli in the **Middle Overs** phase, with **1** dismissal.\n  - Jasprit Bumrah has played for **1** MatchDelivery against Virat Kohli in the **Death Overs** phase.\n\n- **Against MS Dhoni**:\n  - Jasprit Bumrah has played 1 MatchDelivery against MS Dhoni, in the **Death Overs** phase.\n  - Jasprit Bumrah bowled **1** time against MS Dhoni in the **Death Overs** phase, with **1** dismissal.\n  - Jasprit Bumrah has played for **1** MatchDelivery against MS Dhoni in the **Middle Overs** phase.\n\n### Auction Values\n- **Jasprit Bumrah**: 18.0 CR\n- **Virat Kohli**: 21.0 CR\n- **MS Dhoni**: 4.0 CR\n\nThis comparison shows that Jasprit Bumrah has played against both Virat Kohli and MS Dhoni, with their respective franchises and auction values.",
+            "grounding": {
+              "grounded": true,
+              "entity_count": 3,
+              "cited_count": 3,
+              "source_count": 6,
+              "score": 1.0,
+              "citations": [
+                {
+                  "marker": 1,
+                  "entity_id": 56,
+                  "entity_name": "Jasprit Bumrah",
+                  "entity_type": "Player",
+                  "system": "csv",
+                  "dataset": "players_auction",
+                  "record_id": "da944e5592b5a955"
+                },
+                {
+                  "marker": 2,
+                  "entity_id": 56,
+                  "entity_name": "Jasprit Bumrah",
+                  "entity_type": "Player",
+                  "system": "dimension",
+                  "dataset": "Player",
+                  "record_id": "Player:0"
+                },
+                {
+                  "marker": 3,
+                  "entity_id": 55,
+                  "entity_name": "Virat Kohli",
+                  "entity_type": "Player",
+                  "system": "csv",
+                  "dataset": "players_auction",
+                  "record_id": "cbcc0a87a8fb5bdb"
+                },
+                {
+                  "marker": 4,
+                  "entity_id": 55,
+                  "entity_name": "Virat Kohli",
+                  "entity_type": "Player",
+                  "system": "dimension",
+                  "dataset": "Player",
+                  "record_id": "Player:0"
+                },
+                {
+                  "marker": 5,
+                  "entity_id": 55,
+                  "entity_name": "Virat Kohli",
+                  "entity_type": "Player",
+                  "system": "dimension",
+                  "dataset": "Player",
+                  "record_id": "Player:2"
+                },
+                {
+                  "marker": 6,
+                  "entity_id": 58,
+                  "entity_name": "MS Dhoni",
+                  "entity_type": "Player",
+                  "system": "csv",
+                  "dataset": "players_auction",
+                  "record_id": "a05685272ba7b704"
+                },
+                {
+                  "marker": 7,
+                  "entity_id": 58,
+                  "entity_name": "MS Dhoni",
+                  "entity_type": "Player",
+                  "system": "dimension",
+                  "dataset": "Player",
+                  "record_id": "Player:1"
+                }
+              ],
+              "uncited_entities": []
+            }
+          },
+          "off": {
+            "label": "Ontology off",
+            "grounded_in_ontology": false,
+            "answer": "To compare Jasprit Bumrah's performance against Virat Kohli and MS Dhoni, we would need to look at specific match data, which I don't have access to. However, I can provide some general information about their cricketing careers and the context of their matches.\n\nJasprit Bumrah is a fast bowler from India who has played for the Indian national team. He has had matches against both Virat Kohli and MS Dhoni, who are also from India and have played for the national team.\n\nVirat Kohli is a former captain of the Indian national team and has played for teams like Rajasthan Royals (Rajasthan Royals) and Mumbai Indians (MI) in the Indian Premier League (IPL). He has had matches against Bumrah, who has played for teams like Mumbai Indians and Royal Challengers Bangalore (RCB) in the IPL.\n\nMS Dhoni, who is now the captain of the Indian national team, has played for teams like Chennai Super Kings (CSK) and RCB in the IPL. He has also had matches against Bumrah, who has played for teams like Mumbai Indians and RCB in the IPL.\n\nRegarding their franchise and auction value, these details can vary significantly. Auction values for players can fluctuate based on their performance and the team's financial situation. The IPL is a franchise-based league, and franchise values can be influenced by factors such as the team's track record, ownership, and financial stability. Without specific data, I cannot provide exact franchise values or auction values for Bumrah, Kohli, or Dhoni.",
+            "grounding": {
+              "grounded": false,
+              "entity_count": 0,
+              "cited_count": 0,
+              "source_count": 0,
+              "score": 0.0,
+              "citations": [],
+              "uncited_entities": []
+            }
+          },
+          "scorecard": {
+            "grounded": {
+              "on": true,
+              "off": false
+            },
+            "citations": {
+              "on": 7,
+              "off": 0
+            },
+            "source_records": {
+              "on": 6,
+              "off": 0
+            },
+            "evidence_used": {
+              "on": 3,
+              "off": 0
+            }
+          }
+        }
+      },
+      {
+        "question": "Which players in our dataset are best suited for Middle Overs at M. A. Chidambaram Stadium (Chepauk) based on both pitch reports and bowling style?",
+        "multihop_agent": {
+          "answer": "Based on the provided data, the players best suited for Middle Overs at M. A. Chidambaram Stadium (Chepauk) based on both pitch reports and bowling style are:\n\n- **Rashid Khan** (Gujarat Titans) with a Legbreak googly bowling style, who was favored in Middle Overs in a match at M. A. Chidambaram Stadium.\n\n- **Ravindra Jadeja** (Chennai Super Kings) with a Slow left-arm orthodox bowling style, who was also favored in Middle Overs in a match at M. A. Chidambaram Stadium.",
+          "citations_count": 16,
+          "aggregate_matchup_totals": {
+            "matchup_rows": 3,
+            "total_balls": 44,
+            "total_runs": 41,
+            "total_dismissals": 1,
+            "overall_strike_rate": 93.2
+          },
+          "citations": [
+            {
+              "entity_id": 55,
+              "entity_name": "Virat Kohli",
+              "entity_type": "Player",
+              "system": "csv",
+              "dataset": "players_auction",
+              "record_id": "cbcc0a87a8fb5bdb"
+            },
+            {
+              "entity_id": 55,
+              "entity_name": "Virat Kohli",
+              "entity_type": "Player",
+              "system": "dimension",
+              "dataset": "Player",
+              "record_id": "Player:0"
+            },
+            {
+              "entity_id": 55,
+              "entity_name": "Virat Kohli",
+              "entity_type": "Player",
+              "system": "dimension",
+              "dataset": "Player",
+              "record_id": "Player:2"
+            },
+            {
+              "entity_id": 56,
+              "entity_name": "Jasprit Bumrah",
+              "entity_type": "Player",
+              "system": "csv",
+              "dataset": "players_auction",
+              "record_id": "da944e5592b5a955"
+            },
+            {
+              "entity_id": 56,
+              "entity_name": "Jasprit Bumrah",
+              "entity_type": "Player",
+              "system": "dimension",
+              "dataset": "Player",
+              "record_id": "Player:0"
+            },
+            {
+              "entity_id": 57,
+              "entity_name": "Rashid Khan",
+              "entity_type": "Player",
+              "system": "csv",
+              "dataset": "players_auction",
+              "record_id": "1ba1a6339fc5e37f"
+            },
+            {
+              "entity_id": 57,
+              "entity_name": "Rashid Khan",
+              "entity_type": "Player",
+              "system": "dimension",
+              "dataset": "Player",
+              "record_id": "Player:2"
+            },
+            {
+              "entity_id": 65,
+              "entity_name": "M. A. Chidambaram Stadium",
+              "entity_type": "PitchReport",
+              "system": "json",
+              "dataset": "venue_pitch_reports",
+              "record_id": "209b15a757441f97"
+            },
+            {
+              "entity_id": 58,
+              "entity_name": "MS Dhoni",
+              "entity_type": "Player",
+              "system": "csv",
+              "dataset": "players_auction",
+              "record_id": "a05685272ba7b704"
+            },
+            {
+              "entity_id": 58,
+              "entity_name": "MS Dhoni",
+              "entity_type": "Player",
+              "system": "dimension",
+              "dataset": "Player",
+              "record_id": "Player:1"
+            },
+            {
+              "entity_id": 59,
+              "entity_name": "Ravindra Jadeja",
+              "entity_type": "Player",
+              "system": "csv",
+              "dataset": "players_auction",
+              "record_id": "45f64cbe71083dff"
+            },
+            {
+              "entity_id": 59,
+              "entity_name": "Ravindra Jadeja",
+              "entity_type": "Player",
+              "system": "dimension",
+              "dataset": "Player",
+              "record_id": "Player:1"
+            },
+            {
+              "entity_id": 60,
+              "entity_name": "M. A. Chidambaram Stadium",
+              "entity_type": "MatchDelivery",
+              "system": "csv",
+              "dataset": "match_deliveries",
+              "record_id": "73c9d7edbca19429"
+            },
+            {
+              "entity_id": 72,
+              "entity_name": "M. A. Chidambaram Stadium",
+              "entity_type": "Venue",
+              "system": "dimension",
+              "dataset": "Venue",
+              "record_id": "Venue:0"
+            },
+            {
+              "entity_id": 61,
+              "entity_name": "M. A. Chidambaram Stadium",
+              "entity_type": "MatchDelivery",
+              "system": "csv",
+              "dataset": "match_deliveries",
+              "record_id": "a4bdfba3650ec26b"
+            },
+            {
+              "entity_id": 64,
+              "entity_name": "M. A. Chidambaram Stadium",
+              "entity_type": "MatchDelivery",
+              "system": "csv",
+              "dataset": "match_deliveries",
+              "record_id": "9146bf699bae981d"
+            }
+          ]
+        },
+        "aryx_accuracy_lab": {
+          "question": "Which players in our dataset are best suited for Middle Overs at M. A. Chidambaram Stadium (Chepauk) based on both pitch reports and bowling style?",
+          "model": "qwen2.5:3b",
+          "on": {
+            "label": "Ontology on",
+            "grounded_in_ontology": true,
+            "answer": "Based on the information provided in the dataset, the players best suited for Middle Overs at M. A. Chidambaram Stadium (also known as Chepauk) based on both pitch reports and bowling style are:\n\n1. **Ravindra Jadeja**\n   - He has played in the Middle Overs at M. A. Chidambaram Stadium (M. A. Chidambaram Stadium [Venue] id 72).\n   - His bowling style is Right-arm fast, which is suitable for the conditions at this venue.\n   - He has played in the Powerplay phase at this venue, indicating his effectiveness in this area.\n\n2. **Rashid Khan**\n   - He has also played in the Middle Overs at M. A. Chidambaram Stadium (M. A. Chidambaram Stadium [Venue] id 72).\n   - His bowling style is Legbreak googly, which is suitable for the conditions at this venue.\n   - He has played in the Middle Overs and Powerplay phases at this venue, showing his effectiveness in these areas.\n\nThese players have demonstrated their suitability for Middle Overs at M. A. Chidambaram Stadium based on their historical performance and the type of pitches they have faced.",
+            "grounding": {
+              "grounded": true,
+              "entity_count": 4,
+              "cited_count": 4,
+              "source_count": 4,
+              "score": 1.0,
+              "citations": [
+                {
+                  "marker": 1,
+                  "entity_id": 61,
+                  "entity_name": "Middle Overs",
+                  "entity_type": "MatchDelivery",
+                  "system": "csv",
+                  "dataset": "match_deliveries",
+                  "record_id": "a4bdfba3650ec26b"
+                },
+                {
+                  "marker": 2,
+                  "entity_id": 63,
+                  "entity_name": "Middle Overs",
+                  "entity_type": "MatchDelivery",
+                  "system": "csv",
+                  "dataset": "match_deliveries",
+                  "record_id": "46299f7dc7da07d1"
+                },
+                {
+                  "marker": 3,
+                  "entity_id": 64,
+                  "entity_name": "Middle Overs",
+                  "entity_type": "MatchDelivery",
+                  "system": "csv",
+                  "dataset": "match_deliveries",
+                  "record_id": "9146bf699bae981d"
+                },
+                {
+                  "marker": 4,
+                  "entity_id": 72,
+                  "entity_name": "M. A. Chidambaram Stadium",
+                  "entity_type": "Venue",
+                  "system": "dimension",
+                  "dataset": "Venue",
+                  "record_id": "Venue:0"
+                }
+              ],
+              "uncited_entities": []
+            }
+          },
+          "off": {
+            "label": "Ontology off",
+            "grounded_in_ontology": false,
+            "answer": "To answer this question, I would need direct access to a dataset containing information about players' bowling styles and their performance statistics at the M. A. Chidambaram Stadium (Chepauk), as well as detailed pitch reports. Without access to such data, I cannot provide a specific list of players best suited for the Middle Overs at this particular cricket ground.\n\nCricket performance can vary based on a multitude of factors including the pitch conditions, the team's strategy, and the players' individual skills. Middle Overs are typically the most competitive part of a match, where teams often need to manage their bowling resources effectively.\n\nIf you had access to such a dataset, you could analyze players based on their ability to bowl at the speed and length that suits the conditions of the Chepauk pitch, as well as their overall performance in similar conditions. This would involve looking at metrics such as economy rate, strike rate, and success rates in different parts of the innings.\n\nWithout the specific data, I cannot provide a list of players who would be best suited for the Middle Overs at Chepauk.",
+            "grounding": {
+              "grounded": false,
+              "entity_count": 0,
+              "cited_count": 0,
+              "source_count": 0,
+              "score": 0.0,
+              "citations": [],
+              "uncited_entities": []
+            }
+          },
+          "scorecard": {
+            "grounded": {
+              "on": true,
+              "off": false
+            },
+            "citations": {
+              "on": 4,
+              "off": 0
+            },
+            "source_records": {
+              "on": 4,
+              "off": 0
+            },
+            "evidence_used": {
+              "on": 4,
+              "off": 0
+            }
+          }
+        }
+      }
+    ]
+  },
+  "rdf_preview": "@prefix aryx: <https://cricket-aryx.open/ontology/ontology#> .\n@prefix ent: <https://cricket-aryx.open/ontology/entity/> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\nent:60 a owl:NamedIndividual,\n        aryx:MatchDelivery ;\n    rdfs:label \"Powerplay\" ;\n    aryx:BATTED_BY ent:55 ;\n    aryx:BOWLED_BY ent:56 ;\n    aryx:IN_MATCH ent:75 ;\n    aryx:MATCHDELIVERY_PITCHREPORT ent:65 ;\n    aryx:PITCH_REPORT_FOR ent:72 ;\n    aryx:PLAYED_AT ent:72 ;\n    aryx:balls_faced \"12\"^^xsd:string ;\n    aryx:batter_name \"V. Kohli\"^^xsd:string ;\n    aryx:bowler_name \"J. Bumrah\"^^xsd:string ;\n    aryx:dismissals \"1\"^^xsd:string ;\n    aryx:match_id \"M101\"^^xsd:string ;\n    aryx:phase \"Powerplay\"^^xsd:string ;\n    aryx:runs_scored \"14\"^^xsd:string ;\n    aryx:source \"csv:match_deliveries:73c9d7edbca19429\" ;\n    aryx:venue_name \"M. A. Chidambaram Stadium\"^^xsd:string .\n\nent:61 a owl:NamedIndividual,\n        aryx:MatchDelivery ;\n    rdfs:label \"Middle Overs\" ;\n    aryx:BATTED_BY ent:55 ;\n    aryx:BOWLED_BY ent:59 ;\n    aryx:IN_MATCH ent:75 ;\n    aryx:MATCHDELIVERY_PITCHREPORT ent:65 ;\n    aryx:PITCH_REPORT_FOR ent:72 ;\n    aryx:PLAYED_AT ent:72 ;\n    aryx:balls_faced \"18\"^^xsd:string ;\n    aryx:batter_name \"V. Kohli\"^^xsd:string ;\n    aryx:bowler_name \"R. Jadeja\"^^xsd:string ;\n    aryx:dismissals \"0\"^^xsd:string ;\n    aryx:match_id \"M101\"^^xsd:string ;\n    aryx:phase \"Middle Overs\"^^xsd:string ;\n    aryx:runs_scored \"16\"^^xsd:string ;\n    aryx:source \"csv:match_deliveries:a4bdfba3650ec26b\" ;\n    aryx:venue_name \"M. A. Chidambaram Stadium\"^^xsd:string .\n\nent:62 a owl:NamedIndividual,\n        aryx:MatchDelivery ;\n    rdfs:label \"Death Overs\" ;\n    aryx:BATTED_BY ent:58 ;\n    aryx:BOWLED_BY ent:56 ;\n    aryx:IN_MATCH ent:76 ;\n    aryx:MATCHDELIVERY_PITCHREPORT ent:66 ;\n    aryx:PITCH_REPORT_FOR ent:73 ;\n    aryx:PLAYED_AT ent:73 ;\n    aryx:balls_faced \"10\"^^xsd:string ;\n    aryx:batter_name \"M. S. Dhoni\"^^xsd:string ;\n    aryx:bowler_name \"J. Bumrah\"^^xsd:string ;\n    aryx:dismissals \"1\"^^xsd:string ;\n    aryx:match_id \"M102\"^^xsd:string ;\n    aryx:phase \"Death Overs\"^^xsd:string ;\n    aryx:runs_scored \"19\"^^xsd:string ;\n    aryx:source \"csv:match_deliveries:3b52d884c44445a1\" ;\n    aryx:venue_name \"Wankhede Stadium\"^^xsd:string .\n\nent:63 a owl:NamedIndividual,\n        aryx:MatchDelivery ;\n    rdfs:label \"Middle Overs\" ;\n    aryx:BATTED_BY ent:55 ;\n    aryx:BOWLED_BY ent:57 ;\n    aryx:IN_MATCH ent:77 ;\n    aryx:MATCHDELIVERY_PITCHREPORT ent:67 ;\n    aryx:PITCH_REPORT_FOR ent:74 ;\n    aryx:PLAYED_AT ent:74 ;\n    aryx:balls_faced \"15\"^^xsd:string ;\n    aryx:batter_name \"Virat Kohli\"^^xsd:string ;\n    aryx:bowler_name \"Rashid Khan\"^^xsd:string ;\n    aryx:dismissals \"1\"^^xsd:string ;\n    aryx:match_id \"M103\"^^xsd:string ;\n    aryx:phase \"Middle Overs\"^^xsd:string ;\n    aryx:runs_scored \"12\"^^xsd:string ;\n    aryx:source \"csv:match_deliveries:46299f7dc7da07d1\" ;"
+}

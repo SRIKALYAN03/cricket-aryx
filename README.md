@@ -30,7 +30,17 @@ flowchart LR
 
 ---
 
-## 5-Minute Quickstart
+## Try It Instantly (Zero Docker!)
+
+You don't need Docker or a backend to test the ontology, entity resolution, or multi-hop Q&A:
+
+- **Open [`ui/index.html`](ui/index.html)** directly in any browser (or enable **GitHub Pages** on this repository's `ui/` folder for a free public live demo URL).
+- Pre-loaded with the real exported Aryx Lite workspace snapshot (`24` canonical entities, `39` relationships, `10` standing HITL rules, RDF/OWL export, and `qwen2.5:3b` Accuracy Lab benchmarks).
+- Supports **in-browser CSV upload** (`players_auction.csv` / `match_deliveries.csv`), live **HITL alias adjudication**, **multi-hop Q&A with clickable provenance**, and an optional **Connect Live Aryx** toggle when you run Aryx Lite locally.
+
+---
+
+## Full Local Stack (Optional — Docker + Free Ollama)
 
 ### 1. Start Aryx Lite locally
 ```bash

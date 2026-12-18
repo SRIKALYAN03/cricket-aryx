@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cricket-on-Aryx Studio — Zero-Docker Ontology &amp; Knowledge Graph Playground</title>
+  <meta name="description" content="Explore the Cricket-on-Aryx knowledge graph, test HITL entity resolution, run multi-hop cricket Q&A with row-level provenance, and inspect Accuracy Lab Ontology ON vs. OFF benchmarks directly in your browser without Docker." />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --code-foreground: #1e293b;
+      --primary: #0f766e;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #0f172a;
+      --link: #0369a1;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #b91c1c;
+      --chart-1: #0f766e;
+      --chart-2: #0284c7;
+      --chart-3: #d97706;
+      --chart-4: #059669;
+      --chart-5: #dc2626;
+      --chart-6: #475569;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1120;
+        --card: #111827;
+        --border: #1f2937;
+        --card-border: #1f2937;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --code-foreground: #e2e8f0;
+        --primary: #14b8a6;
+        --primary-foreground: #042f2e;
+        --secondary: #1e293b;
+        --secondary-foreground: #e2e8f0;
+        --link: #38bdf8;
+        --success: #4ade80;
+        --warning: #fbbf24;
+        --error: #f87171;
+        --chart-1: #2dd4bf;
+        --chart-2: #38bdf8;
+        --chart-3: #fbbf24;
+        --chart-4: #34d399;
+        --chart-5: #fb7185;
+        --chart-6: #94a3b8;
+      }
+    }
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .graph-node { cursor: pointer; transition: opacity 150ms ease; }
+    .graph-edge { transition: stroke-opacity 150ms ease, stroke-width 150ms ease; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 min-w-0">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 flex flex-col gap-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-semibold tracking-tight text-[var(--foreground)]">Cricket-on-Aryx Studio</h1>
+            <span id="mode-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+              Zero-Docker Snapshot
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
+            Explore the resolved Aryx cricket ontology, test HITL entity resolution, and run multi-hop Q&amp;A with row-level provenance directly in your browser.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <label for="csv-upload" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition">
+            <span>+ Upload CSV</span>
+            <input id="csv-upload" type="file" accept=".csv" class="hidden" />
+          </label>
+          <button id="toggle-connect-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] hover:bg-[var(--secondary)] transition">
+            Connect Live Aryx
+          </button>
+        </div>
+      </div>
+
+      <!-- Optional Live Aryx Connect Drawer -->
+      <div id="connect-drawer" class="hidden pt-3 border-t border-[var(--border)] flex flex-col sm:flex-row items-stretch sm:items-end gap-3">
+        <div class="flex-1 min-w-0">
+          <label for="aryx-url-input" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Self-Hosted Aryx Lite API URL (optional)</label>
+          <input id="aryx-url-input" type="text" value="http://localhost:8088" class="w-full px-3 py-1.5 rounded-lg text-xs bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] focus:outline-none" />
+        </div>
+        <div class="w-full sm:w-28">
+          <label for="aryx-ws-input" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Workspace ID</label>
+          <input id="aryx-ws-input" type="number" min="1" value="4" class="w-full px-3 py-1.5 rounded-lg text-xs bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] focus:outline-none" />
+        </div>
+        <div class="flex gap-2">
+          <button id="connect-live-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">Load Live Graph</button>
+          <button id="reset-demo-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition">Reset Snapshot</button>
+        </div>
+      </div>
+      <div id="status-banner" class="hidden text-xs px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)]"></div>
+
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-1">
+        <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+          <div class="text-xs text-[var(--muted-foreground)]">Canonical Entities</div>
+          <div id="kpi-entities" class="text-lg font-semibold tabular-nums mt-0.5">24</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+          <div class="text-xs text-[var(--muted-foreground)]">Graph Edges</div>
+          <div id="kpi-edges" class="text-lg font-semibold tabular-nums mt-0.5">39</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+          <div class="text-xs text-[var(--muted-foreground)]">Source Records</div>
+          <div id="kpi-sources" class="text-lg font-semibold tabular-nums mt-0.5">30</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+          <div class="text-xs text-[var(--muted-foreground)]">Aliases Merged</div>
+          <div id="kpi-merged" class="text-lg font-semibold tabular-nums mt-0.5">6</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] col-span-2 sm:col-span-1">
+          <div class="text-xs text-[var(--muted-foreground)]">API Cost</div>
+          <div class="text-lg font-semibold tabular-nums mt-0.5 text-[var(--success)]">$0</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav role="tablist" class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1">
+      <button role="tab" id="tab-ask" data-tab="ask" aria-selected="true" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition">
+        Ask (Multi-Hop Q&amp;A)
+      </button>
+      <button role="tab" id="tab-graph" data-tab="graph" aria-selected="false" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition">
+        Knowledge Graph Explorer
+      </button>
+      <button role="tab" id="tab-er" data-tab="er" aria-selected="false" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition">
+        Entity Resolution &amp; HITL
+      </button>
+      <button role="tab" id="tab-lab" data-tab="lab" aria-selected="false" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition">
+        Accuracy Lab &amp; RDF/OWL
+      </button>
+    </nav>
+
+    <!-- TAB 1: ASK (MULTI-HOP Q&A) -->
+    <section id="panel-ask" class="space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="ask-input" type="text" placeholder="Ask about players, matchups, venues, pitch reports, or auction values..." class="flex-1 min-w-0 px-3.5 py-2 rounded-lg text-sm bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] focus:outline-none" />
+          <button id="ask-run-btn" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition shrink-0">
+            Traverse Graph
+          </button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs text-[var(--muted-foreground)]">Try:</span>
+          <button type="button" class="preset-q px-2.5 py-1 rounded-md text-xs bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-85 transition text-left" data-q="How has Virat Kohli performed against spin bowlers at M. A. Chidambaram Stadium, and why does the pitch favor those bowlers?">
+            Kohli vs. spin at Chepauk + pitch
+          </button>
+          <button type="button" class="preset-q px-2.5 py-1 rounded-md text-xs bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-85 transition text-left" data-q="Compare Jasprit Bumrah's matchup against Virat Kohli and MS Dhoni, including their franchise and auction value.">
+            Bumrah vs. Kohli &amp; Dhoni + auction
+          </button>
+          <button type="button" class="preset-q px-2.5 py-1 rounded-md text-xs bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-85 transition text-left" data-q="Which players in our dataset are best suited for Middle Overs at Chepauk based on both pitch reports and bowling style?">
+            Best Middle-Overs bowlers at Chepauk
+          </button>
+          <button type="button" class="preset-q px-2.5 py-1 rounded-md text-xs bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-85 transition text-left" data-q="How did M. S. Dhoni perform in Death Overs at Wankhede Stadium?">
+            M. S. Dhoni (alias test) at Wankhede
+          </button>
+        </div>
+      </div>
+
+      <!-- Multi-Hop Answer Output -->
+      <div id="ask-output" class="space-y-4"></div>
+    </section>
+
+    <!-- TAB 2: KNOWLEDGE GRAPH EXPLORER -->
+    <section id="panel-graph" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="type-filters" class="flex flex-wrap items-center gap-1.5"></div>
+          <span class="text-xs text-[var(--muted-foreground)]">Click any node to inspect golden attributes, edges &amp; provenance</span>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+          <div class="lg:col-span-2 bg-[var(--background)] border border-[var(--border)] rounded-lg overflow-x-auto">
+            <svg id="graph-svg" viewBox="0 0 860 500" class="w-full min-w-[680px] h-auto block" role="img" aria-label="Cricket Knowledge Graph"></svg>
+          </div>
+          <div id="entity-inspector" class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-4 space-y-3 min-w-0">
+            <div class="text-xs text-[var(--muted-foreground)]">Select a node in the graph to inspect its resolved golden record and source provenance.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ENTITY RESOLUTION & HITL -->
+    <section id="panel-er" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Interactive Alias Resolver Tester -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+          <h2 class="text-sm font-semibold">Live Cricket Alias Resolver</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Test how cricket name abbreviations (initial + surname, spaced initials, or aliases) resolve against canonical golden Player entities in the graph.
+          </p>
+          <div class="flex gap-2">
+            <input id="alias-test-input" type="text" value="V. Kohli" placeholder="Try: V. Kohli, M. S. Dhoni, J. Bumrah, R. Jadeja, R. Khan" class="flex-1 min-w-0 px-3 py-2 rounded-lg text-xs bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] focus:outline-none" />
+            <button id="alias-test-btn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition shrink-0">Resolve</button>
+          </div>
+          <div id="alias-test-result" class="text-xs p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]"></div>
+        </div>
+
+        <!-- HITL Adjudication Queue -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-semibold">HITL Adjudication Queue</h2>
+            <button id="simulate-hitl-btn" type="button" class="px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-85 transition">
+              + Simulate Ambiguous Pair
+            </button>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Pairs in the ambiguous similarity band (0.60–0.90) pause for human review. Approving merges entities &amp; records a permanent standing alias rule.
+          </p>
+          <div id="hitl-queue-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Standing Rules Table -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-semibold">Standing HITL Corrections &amp; Alias Rules</h2>
+          <span id="rules-count" class="text-xs text-[var(--muted-foreground)]"></span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-medium">Rule #</th>
+                <th class="py-2 pr-3 font-medium">Kind</th>
+                <th class="py-2 pr-3 font-medium">Source / Alias</th>
+                <th class="py-2 pr-3 font-medium">Canonical Target</th>
+                <th class="py-2 font-medium">Effect</th>
+              </tr>
+            </thead>
+            <tbody id="rules-tbody" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ACCURACY LAB & RDF/OWL -->
+    <section id="panel-lab" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold">Aryx Accuracy Lab — Ontology ON vs. Ontology OFF</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+              Real benchmark captured from Aryx Lite workspace #4 running 100% free local Ollama (<code class="font-mono">qwen2.5:3b</code>, $0 API cost).
+            </p>
+          </div>
+        </div>
+        <div id="lab-cards" class="space-y-4"></div>
+      </div>
+
+      <!-- RDF/OWL Turtle Export -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold">Standard RDF/OWL Turtle Export (<code class="font-mono">cricket_ontology.ttl</code>)</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Portable W3C semantic ontology with row-level <code class="font-mono">aryx:source</code> provenance triples.</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="download-ttl-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">Download .ttl</button>
+            <button id="download-json-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition">Download Snapshot .json</button>
+          </div>
+        </div>
+        <pre id="rdf-preview" class="text-xs font-mono p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] overflow-x-auto max-h-72 text-[var(--code-foreground)]"></pre>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // Real Snapshot Exported from Aryx Lite Workspace #4 (Cricket Analytics)
+    // =========================================================================
+    const INITIAL_SNAPSHOT = {
+      entities: [
+        {id:55,type:"Player",name:"Virat Kohli",attributes:{role:"Batter",franchise:"Royal Challengers Bengaluru",full_name:"Virat Kohli",player_id:"P001",batting_style:"Right-hand bat",bowling_style:"Right-arm medium",auction_price_cr:"21.0"},sources:[{system:"csv",dataset:"players_auction",record_id:"cbcc0a87a8fb5bdb"},{system:"dimension",dataset:"Player",record_id:"Player:0"},{system:"dimension",dataset:"Player",record_id:"Player:2"}]},
+        {id:56,type:"Player",name:"Jasprit Bumrah",attributes:{role:"Bowler",franchise:"Mumbai Indians",full_name:"Jasprit Bumrah",player_id:"P002",batting_style:"Right-hand bat",bowling_style:"Right-arm fast",auction_price_cr:"18.0"},sources:[{system:"csv",dataset:"players_auction",record_id:"da944e5592b5a955"},{system:"dimension",dataset:"Player",record_id:"Player:0"}]},
+        {id:57,type:"Player",name:"Rashid Khan",attributes:{role:"All-rounder",franchise:"Gujarat Titans",full_name:"Rashid Khan",player_id:"P003",batting_style:"Right-hand bat",bowling_style:"Legbreak googly",auction_price_cr:"18.0"},sources:[{system:"csv",dataset:"players_auction",record_id:"1ba1a6339fc5e37f"},{system:"dimension",dataset:"Player",record_id:"Player:2"}]},
+        {id:58,type:"Player",name:"MS Dhoni",attributes:{role:"Wicketkeeper",franchise:"Chennai Super Kings",full_name:"MS Dhoni",player_id:"P004",batting_style:"Right-hand bat",bowling_style:"Right-arm medium",auction_price_cr:"4.0"},sources:[{system:"csv",dataset:"players_auction",record_id:"a05685272ba7b704"},{system:"dimension",dataset:"Player",record_id:"Player:1"}]},
+        {id:59,type:"Player",name:"Ravindra Jadeja",attributes:{role:"All-rounder",franchise:"Chennai Super Kings",full_name:"Ravindra Jadeja",player_id:"P005",batting_style:"Left-hand bat",bowling_style:"Slow left-arm orthodox",auction_price_cr:"18.0"},sources:[{system:"csv",dataset:"players_auction",record_id:"45f64cbe71083dff"},{system:"dimension",dataset:"Player",record_id:"Player:1"}]},
+        {id:60,type:"MatchDelivery",name:"M101 · Powerplay",attributes:{phase:"Powerplay",match_id:"M101",dismissals:"1",venue_name:"M. A. Chidambaram Stadium",balls_faced:"12",batter_name:"V. Kohli",bowler_name:"J. Bumrah",runs_scored:"14"},sources:[{system:"csv",dataset:"match_deliveries",record_id:"73c9d7edbca19429"}]},
+        {id:61,type:"MatchDelivery",name:"M101 · Middle",attributes:{phase:"Middle Overs",match_id:"M101",dismissals:"0",venue_name:"M. A. Chidambaram Stadium",balls_faced:"18",batter_name:"V. Kohli",bowler_name:"R. Jadeja",runs_scored:"16"},sources:[{system:"csv",dataset:"match_deliveries",record_id:"a4bdfba3650ec26b"}]},
+        {id:62,type:"MatchDelivery",name:"M102 · Death",attributes:{phase:"Death Overs",match_id:"M102",dismissals:"1",venue_name:"Wankhede Stadium",balls_faced:"10",batter_name:"M. S. Dhoni",bowler_name:"J. Bumrah",runs_scored:"19"},sources:[{system:"csv",dataset:"match_deliveries",record_id:"3b52d884c44445a1"}]},
+        {id:63,type:"MatchDelivery",name:"M103 · Middle",attributes:{phase:"Middle Overs",match_id:"M103",dismissals:"1",venue_name:"Narendra Modi Stadium",balls_faced:"15",batter_name:"Virat Kohli",bowler_name:"Rashid Khan",runs_scored:"12"},sources:[{system:"csv",dataset:"match_deliveries",record_id:"46299f7dc7da07d1"}]},
+        {id:64,type:"MatchDelivery",name:"M104 · Middle",attributes:{phase:"Middle Overs",match_id:"M104",dismissals:"0",venue_name:"M. A. Chidambaram Stadium",balls_faced:"14",batter_name:"V. Kohli",bowler_name:"Rashid Khan",runs_scored:"11"},sources:[{system:"csv",dataset:"match_deliveries",record_id:"9146bf699bae981d"}]},
+        {id:65,type:"PitchReport",name:"Chepauk Report (PR001)",attributes:{city:"Chennai",season:"IPL 2026",surface:"Dry red-soil pitch offering significant grip and turn for spin bowlers during the Middle Overs (Overs 7-15).",report_id:"PR001",venue_name:"M. A. Chidambaram Stadium",venue_alias:"Chepauk, Chennai",tactical_note:"Slow left-arm orthodox and leg-spinners (such as Ravindra Jadeja and Rashid Khan) have a 18% lower economy rate here compared to the tournament average. High-scoring Powerplays are difficult against express pace."},sources:[{system:"json",dataset:"venue_pitch_reports",record_id:"209b15a757441f97"}]},
+        {id:66,type:"PitchReport",name:"Wankhede Report (PR002)",attributes:{city:"Mumbai",season:"IPL 2026",surface:"True bounce with short square boundaries. Heavy evening dew favors chasing teams in the Death Overs (Overs 16-20).",report_id:"PR002",venue_name:"Wankhede Stadium",venue_alias:"Mumbai",tactical_note:"Fast bowlers with yorker accuracy like Jasprit Bumrah are critical in the death overs to restrict finishers like MS Dhoni."},sources:[{system:"json",dataset:"venue_pitch_reports",record_id:"463638419a27ff67"}]},
+        {id:67,type:"PitchReport",name:"Ahmedabad Report (PR003)",attributes:{city:"Ahmedabad",season:"IPL 2026",surface:"Balanced black-soil track with large straight boundaries. Rewards disciplined wrist-spin in the middle phase.",report_id:"PR003",venue_name:"Narendra Modi Stadium",venue_alias:"Ahmedabad",tactical_note:"Rewards disciplined wrist-spin in the middle phase."},sources:[{system:"json",dataset:"venue_pitch_reports",record_id:"d39106e9ad172991"}]},
+        {id:68,type:"Franchise",name:"Royal Challengers Bengaluru",attributes:{name:"Royal Challengers Bengaluru",type:"Franchise",source_column:"franchise"},sources:[{system:"dimension",dataset:"Franchise",record_id:"Franchise:0"}]},
+        {id:69,type:"Franchise",name:"Mumbai Indians",attributes:{name:"Mumbai Indians",type:"Franchise",source_column:"franchise"},sources:[{system:"dimension",dataset:"Franchise",record_id:"Franchise:1"}]},
+        {id:70,type:"Franchise",name:"Gujarat Titans",attributes:{name:"Gujarat Titans",type:"Franchise",source_column:"franchise"},sources:[{system:"dimension",dataset:"Franchise",record_id:"Franchise:2"}]},
+        {id:71,type:"Franchise",name:"Chennai Super Kings",attributes:{name:"Chennai Super Kings",type:"Franchise",source_column:"franchise"},sources:[{system:"dimension",dataset:"Franchise",record_id:"Franchise:3"}]},
+        {id:72,type:"Venue",name:"M. A. Chidambaram Stadium",attributes:{name:"M. A. Chidambaram Stadium",type:"Venue",source_column:"venue_name"},sources:[{system:"dimension",dataset:"Venue",record_id:"Venue:0"}]},
+        {id:73,type:"Venue",name:"Wankhede Stadium",attributes:{name:"Wankhede Stadium",type:"Venue",source_column:"venue_name"},sources:[{system:"dimension",dataset:"Venue",record_id:"Venue:1"}]},
+        {id:74,type:"Venue",name:"Narendra Modi Stadium",attributes:{name:"Narendra Modi Stadium",type:"Venue",source_column:"venue_name"},sources:[{system:"dimension",dataset:"Venue",record_id:"Venue:2"}]},
+        {id:75,type:"Match",name:"M101",attributes:{name:"M101",type:"Match",source_column:"match_id"},sources:[{system:"dimension",dataset:"Match",record_id:"Match:0"}]},
+        {id:76,type:"Match",name:"M102",attributes:{name:"M102",type:"Match",source_column:"match_id"},sources:[{system:"dimension",dataset:"Match",record_id:"Match:1"}]},
+        {id:77,type:"Match",name:"M103",attributes:{name:"M103",type:"Match",source_column:"match_id"},sources:[{system:"dimension",dataset:"Match",record_id:"Match:2"}]},
+        {id:78,type:"Match",name:"M104",attributes:{name:"M104",type:"Match",source_column:"match_id"},sources:[{system:"dimension",dataset:"Match",record_id:"Match:3"}]}
+      ],
+      relationships: [
+        {source:55,target:68,name:"PLAYED_FOR"},{source:56,target:69,name:"PLAYED_FOR"},
+        {source:57,target:70,name:"PLAYED_FOR"},{source:58,target:71,name:"PLAYED_FOR"},
+        {source:59,target:71,name:"PLAYED_FOR"},
+        {source:60,target:55,name:"BATTED_BY"},{source:60,target:56,name:"BOWLED_BY"},
+        {source:60,target:65,name:"MATCHDELIVERY_PITCHREPORT"},{source:60,target:72,name:"PLAYED_AT"},{source:60,target:75,name:"IN_MATCH"},
+        {source:61,target:55,name:"BATTED_BY"},{source:61,target:59,name:"BOWLED_BY"},
+        {source:61,target:65,name:"MATCHDELIVERY_PITCHREPORT"},{source:61,target:72,name:"PLAYED_AT"},{source:61,target:75,name:"IN_MATCH"},
+        {source:62,target:56,name:"BOWLED_BY"},{source:62,target:58,name:"BATTED_BY"},
+        {source:62,target:66,name:"MATCHDELIVERY_PITCHREPORT"},{source:62,target:73,name:"PLAYED_AT"},{source:62,target:76,name:"IN_MATCH"},
+        {source:63,target:55,name:"BATTED_BY"},{source:63,target:57,name:"BOWLED_BY"},
+        {source:63,target:67,name:"MATCHDELIVERY_PITCHREPORT"},{source:63,target:74,name:"PLAYED_AT"},{source:63,target:77,name:"IN_MATCH"},
+        {source:64,target:55,name:"BATTED_BY"},{source:64,target:57,name:"BOWLED_BY"},
+        {source:64,target:65,name:"MATCHDELIVERY_PITCHREPORT"},{source:64,target:72,name:"PLAYED_AT"},{source:64,target:78,name:"IN_MATCH"},
+        {source:65,target:72,name:"PITCH_REPORT_FOR"},{source:66,target:73,name:"PITCH_REPORT_FOR"},{source:67,target:74,name:"PITCH_REPORT_FOR"},
+        {source:65,target:57,name:"FAVORS_BOWLER"},{source:65,target:59,name:"FAVORS_BOWLER"},
+        {source:66,target:56,name:"MENTIONS_PLAYER"},{source:66,target:58,name:"MENTIONS_PLAYER"}
+      ],
+      corrections: [
+        {id:11,kind:"alias",subject:"V. Kohli",object:"Virat Kohli (#55)",detail:"Merged abbreviated name into canonical Player"},
+        {id:12,kind:"alias",subject:"M. S. Dhoni",object:"MS Dhoni (#58)",detail:"Merged spaced-initial name into canonical Player"},
+        {id:13,kind:"alias",subject:"Virat Kohli (dim)",object:"Virat Kohli (#55)",detail:"Merged cross-file Player dimension duplicate"},
+        {id:14,kind:"alias",subject:"J. Bumrah",object:"Jasprit Bumrah (#56)",detail:"Merged abbreviated name into canonical Player"},
+        {id:15,kind:"alias",subject:"R. Jadeja",object:"Ravindra Jadeja (#59)",detail:"Merged abbreviated name into canonical Player"},
+        {id:16,kind:"alias",subject:"Rashid Khan (dim)",object:"Rashid Khan (#57)",detail:"Merged cross-file Player dimension duplicate"},
+        {id:17,kind:"pin_link",subject:"Chepauk Report (#65)",object:"Rashid Khan (#57)",detail:"FAVORS_BOWLER"},
+        {id:18,kind:"pin_link",subject:"Chepauk Report (#65)",object:"Ravindra Jadeja (#59)",detail:"FAVORS_BOWLER"},
+        {id:19,kind:"pin_link",subject:"Wankhede Report (#66)",object:"Jasprit Bumrah (#56)",detail:"MENTIONS_PLAYER"},
+        {id:20,kind:"pin_link",subject:"Wankhede Report (#66)",object:"MS Dhoni (#58)",detail:"MENTIONS_PLAYER"}
+      ],
+      hitlQueue: [
+        {
+          id: 3,
+          score: 0.6087,
+          status: "rejected",
+          leftLabel: "MatchDelivery #60 (M101 · Powerplay · V. Kohli vs J. Bumrah)",
+          rightLabel: "MatchDelivery #61 (M101 · Middle Overs · V. Kohli vs R. Jadeja)",
+          reason: "Shared match_id (M101), venue, and batter — correctly rejected as two distinct match phases.",
+          targetId: null
+        }
+      ],
+      benchmarks: [
+        {
+          question: "How has Virat Kohli performed against spin bowlers at M. A. Chidambaram Stadium, and why does the pitch favor those bowlers?",
+          onGrounded: true, onCitations: 4, offCitations: 0,
+          agentCitations: 12,
+          onText: "Retrieved canonical Virat Kohli (#55, 3 merged sources) & M. A. Chidambaram Stadium (#72) with 100% citation grounding (4 records).",
+          offText: "Generic memory guess with 0 citations — no access to workspace match deliveries or IPL 2026 pitch report.",
+          agentText: "Virat Kohli scored 27 runs off 32 balls (SR 84.4, 0 dismissals) vs. spin at Chepauk: 16 off 18 vs. Ravindra Jadeja (M101) and 11 off 14 vs. Rashid Khan (M104). Pitch report PR001 confirms a dry red-soil pitch with heavy grip/turn in Overs 7–15 where slow left-arm orthodox and leg-spinners have an 18% lower economy rate."
+        },
+        {
+          question: "Compare Jasprit Bumrah's matchup against Virat Kohli and MS Dhoni, including their franchise and auction value.",
+          onGrounded: true, onCitations: 7, offCitations: 0,
+          agentCitations: 13,
+          onText: "Returned exact franchises and auction prices: Jasprit Bumrah (Mumbai Indians, ₹18.0 Cr), Virat Kohli (RCB, ₹21.0 Cr), MS Dhoni (CSK, ₹4.0 Cr) across 7 citations.",
+          offText: "Refused ('I don't have access to specific match data') — and earlier 1.5B ungrounded run hallucinated Bumrah playing for CSK.",
+          agentText: "Bumrah (Mumbai Indians, ₹18.0 Cr) dismissed both batters once: vs. Virat Kohli (RCB, ₹21.0 Cr) in M101 Powerplay at Chepauk (14 runs off 12 balls, 1 out, SR 116.7); vs. MS Dhoni (CSK, ₹4.0 Cr) in M102 Death Overs at Wankhede (19 runs off 10 balls, 1 out, SR 190.0)."
+        },
+        {
+          question: "Which players in our dataset are best suited for Middle Overs at M. A. Chidambaram Stadium (Chepauk) based on both pitch reports and bowling style?",
+          onGrounded: true, onCitations: 4, offCitations: 0,
+          agentCitations: 16,
+          onText: "Grounded in Chepauk venue (#72) and Middle Overs deliveries (#61, #63, #64) identifying Ravindra Jadeja and Rashid Khan (4 citations).",
+          offText: "Refused ('Without access to such data, I cannot provide player names') — 0 citations.",
+          agentText: "Ravindra Jadeja (CSK, Slow left-arm orthodox, ₹18.0 Cr) and Rashid Khan (GT, Legbreak googly, ₹18.0 Cr) — both directly linked via FAVORS_BOWLER from Chepauk PitchReport PR001 and matching the exact spin styles favored on Chepauk's dry red-soil surface."
+        }
+      ]
+    };
+
+    // =========================================================================
+    // Application State
+    // =========================================================================
+    let state = cloneState(INITIAL_SNAPSHOT);
+    let selectedEntityId = 55;
+    let activeTypes = new Set(["Player", "Franchise", "MatchDelivery", "Venue", "PitchReport", "Match"]);
+    let simCounter = 0;
+
+    function cloneState(src) {
+      return JSON.parse(JSON.stringify(src));
+    }
+
+    const TYPE_COLORS = {
+      Player: "var(--chart-1)",
+      Franchise: "var(--chart-2)",
+      MatchDelivery: "var(--chart-3)",
+      Venue: "var(--chart-4)",
+      PitchReport: "var(--chart-5)",
+      Match: "var(--chart-6)"
+    };
+
+    // =========================================================================
+    // Name Resolution Utilities (mirrors scripts/bootstrap_aryx.py)
+    // =========================================================================
+    function nameTokens(str) {
+      return (str || "").trim().toLowerCase().split(/[\s.]+/).filter(Boolean);
+    }
+
+    function matchCricketAlias(alias, canonical) {
+      const a = nameTokens(alias), c = nameTokens(canonical);
+      if (!a.length || !c.length) return { matched: false, score: 0, rule: "no match" };
+      if (a.join(" ") === c.join(" ")) return { matched: true, score: 1.0, rule: "Exact normalized match" };
+      if (a[a.length - 1] !== c[c.length - 1]) return { matched: false, score: 0.12, rule: "Different surname" };
+      const aGiven = a.slice(0, -1).join("");
+      const cGiven = c.slice(0, -1).join("");
+      const cInitials = c.slice(0, -1).map(t => t[0]).join("");
+      if (!aGiven || !cGiven) return { matched: false, score: 0.55, rule: "Surname-only match (ambiguous)" };
+      if (aGiven === cGiven) return { matched: true, score: 0.96, rule: "Spaced/collapsed initials match (e.g. M. S. → MS)" };
+      if (aGiven.length === 1 && cGiven.startsWith(aGiven)) return { matched: true, score: 0.88, rule: "First-initial + surname match (HITL review band)" };
+      if (aGiven === cInitials) return { matched: true, score: 0.91, rule: "Multi-initial + surname match" };
+      return { matched: false, score: 0.45, rule: "Same surname, conflicting given name" };
+    }
+
+    // =========================================================================
+    // Multi-Hop Graph Helpers
+    // =========================================================================
+    function getEntity(id) {
+      return state.entities.find(e => e.id === id) || null;
+    }
+
+    function displayName(e) {
+      if (!e) return "";
+      const a = e.attributes || {};
+      if (e.type === "MatchDelivery") {
+        return `${a.match_id || "Match"} · ${a.phase || e.name}`;
+      }
+      if (e.type === "PitchReport") {
+        return `${(a.venue_alias || a.city || a.venue_name || e.name).split(",")[0]} (${a.report_id || "PR"})`;
+      }
+      return String(a.full_name || a.venue_name || a.name || e.name || `#${e.id}`);
+    }
+
+    function getNeighbors(eid, relName = null, direction = "both") {
+      const out = [];
+      const seen = new Set();
+      for (const r of state.relationships) {
+        if (relName && r.name !== relName) continue;
+        if ((direction === "out" || direction === "both") && r.source === eid && !seen.has(r.target)) {
+          const t = getEntity(r.target);
+          if (t) { seen.add(r.target); out.push({ rel: r.name, dir: "out", entity: t }); }
+        }
+        if ((direction === "in" || direction === "both") && r.target === eid && !seen.has(r.source)) {
+          const s = getEntity(r.source);
+          if (s) { seen.add(r.source); out.push({ rel: r.name, dir: "in", entity: s }); }
+        }
+      }
+      return out;
+    }
+
+    function getPitchReportsForVenue(venueEntity) {
+      const vLower = (venueEntity.attributes?.venue_name || venueEntity.name || "").toLowerCase();
+      const linked = getNeighbors(venueEntity.id, "PITCH_REPORT_FOR", "in").map(x => x.entity);
+      const matched = state.entities.filter(e =>
+        e.type === "PitchReport" &&
+        ((e.attributes?.venue_name || "").toLowerCase() === vLower)
+      );
+      const map = new Map();
+      [...linked, ...matched].forEach(pr => map.set(pr.id, pr));
+      return Array.from(map.values());
+    }
+
+    // =========================================================================
+    // Multi-Hop Q&A Engine (Exact JS twin of agent/cricket_agent.py)
+    // =========================================================================
+    function runMultiHopQuery(question) {
+      const q = (question || "").trim();
+      const qLower = q.toLowerCase();
+      const players = state.entities.filter(e => e.type === "Player");
+      const venues = state.entities.filter(e => e.type === "Venue");
+
+      // Match players via full name, surname, or cricket alias (e.g. "M. S. Dhoni", "V. Kohli")
+      const mentionedPlayers = players.filter(p => {
+        const pname = (p.attributes?.full_name || p.name).toLowerCase();
+        const toks = nameTokens(pname);
+        const surname = toks[toks.length - 1];
+        if (qLower.includes(pname)) return true;
+        if (surname && new RegExp(`\\b${surname.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(q)) return true;
+        return false;
+      });
+
+      // Match venues via canonical name or PitchReport alias (e.g. "Chepauk", "Chennai", "Wankhede")
+      const mentionedVenues = venues.filter(v => {
+        const aliases = [(v.attributes?.name || v.name).toLowerCase()];
+        for (const pr of getPitchReportsForVenue(v)) {
+          const a = pr.attributes || {};
+          for (const k of ["venue_alias", "city"]) {
+            if (a[k]) String(a[k]).toLowerCase().split(",").forEach(s => aliases.push(s.trim()));
+          }
+        }
+        return aliases.some(al => al && qLower.includes(al));
+      });
+
+      const mentionedPhases = ["powerplay", "middle overs", "death overs"].filter(ph => qLower.includes(ph));
+      const citations = new Map();
+      const cite = (e) => {
+        (e.sources || []).forEach(s => {
+          const key = `${e.id}:${s.dataset}:${s.record_id}`;
+          citations.set(key, { entity_id: e.id, entity_name: displayName(e), entity_type: e.type, system: s.system, dataset: s.dataset, record_id: s.record_id });
+        });
+      };
+
+      let targetPlayers = mentionedPlayers.length ? [...mentionedPlayers] : (mentionedVenues.length ? [...players] : [...players]);
+      let targetVenues = [...mentionedVenues];
+      const venueIdSet = new Set(targetVenues.map(v => v.id));
+
+      // Gather candidate MatchDeliveries
+      const deliveryIds = new Set();
+      mentionedPlayers.forEach(p => {
+        getNeighbors(p.id, "BATTED_BY", "in").forEach(n => deliveryIds.add(n.entity.id));
+        getNeighbors(p.id, "BOWLED_BY", "in").forEach(n => deliveryIds.add(n.entity.id));
+      });
+      mentionedVenues.forEach(v => {
+        getNeighbors(v.id, "PLAYED_AT", "in").forEach(n => deliveryIds.add(n.entity.id));
+      });
+      if (!deliveryIds.size) {
+        state.entities.filter(e => e.type === "MatchDelivery").forEach(d => deliveryIds.add(d.id));
+      }
+
+      const matchups = [];
+      for (const did of Array.from(deliveryIds).sort((a, b) => a - b)) {
+        const d = getEntity(did);
+        if (!d) continue;
+        const a = d.attributes || {};
+        const batter = getNeighbors(did, "BATTED_BY", "out")[0]?.entity || null;
+        const bowler = getNeighbors(did, "BOWLED_BY", "out")[0]?.entity || null;
+        const venue = getNeighbors(did, "PLAYED_AT", "out")[0]?.entity || null;
+
+        if (mentionedVenues.length && venue && !venueIdSet.has(venue.id)) continue;
+        if (mentionedPlayers.length >= 2) {
+          const pids = new Set(mentionedPlayers.map(p => p.id));
+          if (!(batter && bowler && pids.has(batter.id) && pids.has(bowler.id))) continue;
+        }
+        if (mentionedPhases.length && !mentionedPhases.includes((a.phase || "").toLowerCase())) continue;
+        if (qLower.includes("spin") && bowler) {
+          const st = (bowler.attributes?.bowling_style || "").toLowerCase();
+          if (!/(spin|orthodox|legbreak|googly|offbreak)/.test(st)) continue;
+        }
+        if ((qLower.includes("pace") || qLower.includes("fast")) && bowler) {
+          const st = (bowler.attributes?.bowling_style || "").toLowerCase();
+          if (!/(fast|medium|pace)/.test(st)) continue;
+        }
+
+        cite(d);
+        if (batter) cite(batter);
+        if (bowler) cite(bowler);
+        if (venue) {
+          cite(venue);
+          if (!venueIdSet.has(venue.id)) { targetVenues.push(venue); venueIdSet.add(venue.id); }
+        }
+        const balls = Number(a.balls_faced || 0);
+        const runs = Number(a.runs_scored || 0);
+        const dism = Number(a.dismissals || 0);
+        matchups.push({
+          id: did,
+          match_id: a.match_id,
+          venue: venue ? displayName(venue) : a.venue_name,
+          phase: a.phase,
+          batter: batter ? displayName(batter) : a.batter_name,
+          batterRaw: a.batter_name,
+          bowler: bowler ? displayName(bowler) : a.bowler_name,
+          bowlerRaw: a.bowler_name,
+          bowlerStyle: bowler?.attributes?.bowling_style || "—",
+          balls, runs, dism,
+          sr: balls ? ((runs / balls) * 100).toFixed(1) : "0.0"
+        });
+      }
+
+      const pitchReports = [];
+      const seenPr = new Set();
+      for (const v of targetVenues) {
+        cite(v);
+        for (const pr of getPitchReportsForVenue(v)) {
+          if (seenPr.has(pr.id)) continue;
+          seenPr.add(pr.id);
+          cite(pr);
+          const favored = getNeighbors(pr.id, "FAVORS_BOWLER", "out").map(x => x.entity);
+          favored.forEach(cite);
+          const mentionedP = getNeighbors(pr.id, "MENTIONS_PLAYER", "out").map(x => x.entity);
+          mentionedP.forEach(cite);
+          pitchReports.push({
+            id: pr.id,
+            report_id: pr.attributes?.report_id,
+            venue: displayName(v),
+            alias: pr.attributes?.venue_alias,
+            surface: pr.attributes?.surface,
+            tactical_note: pr.attributes?.tactical_note,
+            favored: favored.map(p => ({ id: p.id, name: displayName(p), style: p.attributes?.bowling_style, franchise: p.attributes?.franchise, price: p.attributes?.auction_price_cr })),
+            mentioned: mentionedP.map(p => ({ id: p.id, name: displayName(p), role: p.attributes?.role }))
+          });
+        }
+      }
+
+      // If venue-suitability question (e.g. Q3), highlight favored players first
+      if (!mentionedPlayers.length && pitchReports.some(pr => pr.favored.length)) {
+        const favIds = new Set(pitchReports.flatMap(pr => pr.favored.map(f => f.id)));
+        targetPlayers = players.filter(p => favIds.has(p.id));
+      }
+      targetPlayers.forEach(cite);
+
+      const totals = matchups.reduce((acc, m) => ({
+        balls: acc.balls + m.balls,
+        runs: acc.runs + m.runs,
+        dism: acc.dism + m.dism
+      }), { balls: 0, runs: 0, dism: 0 });
+      totals.sr = totals.balls ? ((totals.runs / totals.balls) * 100).toFixed(1) : "0.0";
+
+      // Build human-readable grounded summary
+      const summaryLines = [];
+      if (mentionedPlayers.length && matchups.length) {
+        const names = mentionedPlayers.map(displayName).join(" / ");
+        summaryLines.push(`Across <strong>${matchups.length}</strong> resolved matchup record(s) for <strong>${escapeHtml(names)}</strong>: <strong>${totals.runs} runs</strong> off <strong>${totals.balls} balls</strong> (Strike Rate <strong>${totals.sr}</strong>, <strong>${totals.dism}</strong> dismissal${totals.dism === 1 ? "" : "s"}).`);
+      }
+      if (!mentionedPlayers.length && pitchReports.some(pr => pr.favored.length)) {
+        const favNames = pitchReports.flatMap(pr => pr.favored).map(f => `<strong>${escapeHtml(f.name)}</strong> (${escapeHtml(f.style)}, ${escapeHtml(f.franchise)}, ₹${f.price} Cr)`).join(" and ");
+        summaryLines.push(`Best suited based on graph <code class="font-mono">FAVORS_BOWLER</code> links + bowling style: ${favNames}.`);
+      }
+      if (pitchReports.length) {
+        const pr = pitchReports[0];
+        summaryLines.push(`<strong>${escapeHtml(pr.venue)} (${escapeHtml(pr.report_id)}):</strong> ${escapeHtml(pr.surface)} ${escapeHtml(pr.tactical_note)}`);
+      }
+      if (!summaryLines.length) {
+        summaryLines.push(`Showing all <strong>${matchups.length}</strong> matchup records and <strong>${targetPlayers.length}</strong> canonical players from the resolved Aryx graph.`);
+      }
+
+      return {
+        question: q,
+        summaryLines,
+        players: targetPlayers,
+        matchups,
+        totals,
+        pitchReports,
+        citations: Array.from(citations.values()),
+        hops: [
+          mentionedPlayers.length ? `Player (${mentionedPlayers.map(displayName).join(", ")})` : "All Players",
+          `→ MatchDelivery (${matchups.length} rows)`,
+          `→ Venue (${targetVenues.map(displayName).join(", ") || "All"})`,
+          `→ PitchReport (${pitchReports.map(p => p.report_id).join(", ") || "—"})`
+        ].join(" ")
+      };
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function renderAskResult(res) {
+      const el = document.getElementById("ask-output");
+      const playerCards = res.players.map(p => {
+        const a = p.attributes || {};
+        return `
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] flex flex-col justify-between gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <button type="button" onclick="jumpToEntity(${p.id})" class="text-sm font-semibold text-[var(--link)] hover:underline text-left">${escapeHtml(displayName(p))}</button>
+                <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(a.franchise || "—")} · ${escapeHtml(a.role || "Player")}</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">₹${escapeHtml(a.auction_price_cr || "0")} Cr</span>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] flex flex-wrap gap-x-3 gap-y-1">
+              <span>Bat: <strong class="text-[var(--foreground)]">${escapeHtml(a.batting_style || "—")}</strong></span>
+              <span>Bowl: <strong class="text-[var(--foreground)]">${escapeHtml(a.bowling_style || "—")}</strong></span>
+              <span>Merged: <strong class="text-[var(--foreground)]">${(p.sources || []).length} sources</strong></span>
+            </div>
+          </div>`;
+      }).join("");
+
+      const matchupRows = res.matchups.map(m => `
+        <tr class="hover:bg-[var(--secondary)]/40 transition">
+          <td class="py-2 pr-3 font-mono">${escapeHtml(m.match_id)}</td>
+          <td class="py-2 pr-3">${escapeHtml(m.venue)}</td>
+          <td class="py-2 pr-3">${escapeHtml(m.phase)}</td>
+          <td class="py-2 pr-3">
+            <span class="font-medium">${escapeHtml(m.batter)}</span>
+            ${m.batterRaw && m.batterRaw !== m.batter ? `<span class="text-[var(--muted-foreground)]"> (raw: ${escapeHtml(m.batterRaw)})</span>` : ""}
+          </td>
+          <td class="py-2 pr-3">
+            <span class="font-medium">${escapeHtml(m.bowler)}</span>
+            ${m.bowlerRaw && m.bowlerRaw !== m.bowler ? `<span class="text-[var(--muted-foreground)]"> (raw: ${escapeHtml(m.bowlerRaw)})</span>` : ""}
+          </td>
+          <td class="py-2 pr-3 text-[var(--muted-foreground)]">${escapeHtml(m.bowlerStyle)}</td>
+          <td class="py-2 pr-3 font-mono tabular-nums text-right">${m.runs}</td>
+          <td class="py-2 pr-3 font-mono tabular-nums text-right">${m.balls}</td>
+          <td class="py-2 pr-3 font-mono tabular-nums text-right">${m.dism}</td>
+          <td class="py-2 font-mono tabular-nums text-right font-semibold">${m.sr}</td>
+        </tr>`).join("");
+
+      const prBlocks = res.pitchReports.map(pr => `
+        <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button type="button" onclick="jumpToEntity(${pr.id})" class="text-xs font-semibold text-[var(--link)] hover:underline">${escapeHtml(pr.venue)} — ${escapeHtml(pr.report_id)}</button>
+            <span class="text-xs text-[var(--muted-foreground)]">${escapeHtml(pr.alias || "")}</span>
+          </div>
+          <p class="text-xs text-[var(--foreground)]"><span class="text-[var(--muted-foreground)]">Surface:</span> ${escapeHtml(pr.surface)}</p>
+          <p class="text-xs text-[var(--foreground)]"><span class="text-[var(--muted-foreground)]">Tactical Note:</span> ${escapeHtml(pr.tactical_note)}</p>
+          ${pr.favored.length ? `<div class="pt-1 flex flex-wrap gap-1.5 items-center text-xs"><span class="text-[var(--muted-foreground)]">FAVORS_BOWLER:</span>${pr.favored.map(f => `<button type="button" onclick="jumpToEntity(${f.id})" class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-85">${escapeHtml(f.name)} (${escapeHtml(f.style)})</button>`).join("")}</div>` : ""}
+        </div>`).join("");
+
+      const citeBadges = res.citations.map((c, idx) => `
+        <button type="button" onclick="jumpToEntity(${c.entity_id})" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs bg-[var(--background)] border border-[var(--border)] hover:bg-[var(--secondary)] transition">
+          <span class="font-mono text-[var(--muted-foreground)]">[${idx + 1}]</span>
+          <span class="font-medium">${escapeHtml(c.entity_name)}</span>
+          <span class="text-[var(--muted-foreground)] font-mono">← ${escapeHtml(c.system)}.${escapeHtml(c.dataset)}</span>
+        </button>`).join("");
+
+      el.innerHTML = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+            <div class="text-xs font-mono text-[var(--muted-foreground)]">Path: <span class="text-[var(--foreground)]">${escapeHtml(res.hops)}</span></div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--success)] border border-[var(--border)]">
+              Grounded · ${res.citations.length} citations
+            </span>
+          </div>
+
+          <div class="space-y-2 text-sm leading-relaxed">
+            ${res.summaryLines.map(l => `<p>${l}</p>`).join("")}
+          </div>
+
+          ${res.players.length ? `
+          <div class="space-y-2">
+            <h3 class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Resolved Golden Players</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">${playerCards}</div>
+          </div>` : ""}
+
+          ${res.matchups.length ? `
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Verified Matchup Records</h3>
+              <span class="text-xs font-mono tabular-nums text-[var(--muted-foreground)]">Total: ${res.totals.runs} runs / ${res.totals.balls} balls · ${res.totals.dism} out · SR ${res.totals.sr}</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                    <th class="py-2 pr-3 font-medium">Match</th>
+                    <th class="py-2 pr-3 font-medium">Venue</th>
+                    <th class="py-2 pr-3 font-medium">Phase</th>
+                    <th class="py-2 pr-3 font-medium">Batter (Resolved)</th>
+                    <th class="py-2 pr-3 font-medium">Bowler (Resolved)</th>
+                    <th class="py-2 pr-3 font-medium">Style</th>
+                    <th class="py-2 pr-3 font-medium text-right">Runs</th>
+                    <th class="py-2 pr-3 font-medium text-right">Balls</th>
+                    <th class="py-2 pr-3 font-medium text-right">Outs</th>
+                    <th class="py-2 font-medium text-right">SR</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--border)]">${matchupRows}</tbody>
+              </table>
+            </div>
+          </div>` : ""}
+
+          ${res.pitchReports.length ? `
+          <div class="space-y-2">
+            <h3 class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Linked Venue Pitch Reports</h3>
+            <div class="space-y-2">${prBlocks}</div>
+          </div>` : ""}
+
+          <div class="space-y-2 pt-2 border-t border-[var(--border)]">
+            <h3 class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Row-Level Source Provenance (Click to Inspect)</h3>
+            <div class="flex flex-wrap gap-1.5">${citeBadges}</div>
+          </div>
+        </div>`;
+    }
+
+    // =========================================================================
+    // Interactive Layered SVG Knowledge Graph Explorer
+    // =========================================================================
+    function renderTypeFilters() {
+      const types = ["Franchise", "Player", "MatchDelivery", "Venue", "PitchReport", "Match"];
+      const container = document.getElementById("type-filters");
+      container.innerHTML = types.map(t => {
+        const count = state.entities.filter(e => e.type === t).length;
+        const on = activeTypes.has(t);
+        return `
+          <button type="button" data-filter-type="${t}" class="filter-pill inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs border transition ${on ? "bg-[var(--secondary)] text-[var(--secondary-foreground)] border-[var(--primary)] font-medium" : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] opacity-60"}">
+            <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:${TYPE_COLORS[t]}"></span>
+            <span>${t}</span>
+            <span class="font-mono text-[var(--muted-foreground)]">${count}</span>
+          </button>`;
+      }).join("");
+      container.querySelectorAll(".filter-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const t = btn.dataset.filterType;
+          if (activeTypes.has(t) && activeTypes.size > 1) activeTypes.delete(t);
+          else activeTypes.add(t);
+          renderTypeFilters();
+          renderGraph();
+        });
+      });
+    }
+
+    function renderGraph() {
+      const svg = document.getElementById("graph-svg");
+      const columns = ["Franchise", "Player", "MatchDelivery", "Venue", "PitchReport", "Match"];
+      const colX = { Franchise: 75, Player: 215, MatchDelivery: 385, Venue: 555, PitchReport: 710, Match: 810 };
+      const visible = state.entities.filter(e => activeTypes.has(e.type));
+      const visIds = new Set(visible.map(e => e.id));
+
+      // Compute clean vertical positions per ontology column
+      const pos = new Map();
+      for (const col of columns) {
+        const list = visible.filter(e => e.type === col);
+        const spacing = 440 / Math.max(list.length, 1);
+        list.forEach((e, i) => {
+          pos.set(e.id, { x: colX[col], y: 55 + spacing * (i + 0.5) });
+        });
+      }
+
+      // Column headers
+      let svgHtml = columns.map(col => `
+        <text x="${colX[col]}" y="26" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-weight="600">${col}</text>
+      `).join("");
+
+      // Edges
+      const connectedToSelected = new Set([selectedEntityId]);
+      state.relationships.forEach(r => {
+        if (r.source === selectedEntityId) connectedToSelected.add(r.target);
+        if (r.target === selectedEntityId) connectedToSelected.add(r.source);
+      });
+
+      for (const r of state.relationships) {
+        if (!visIds.has(r.source) || !visIds.has(r.target)) continue;
+        const p1 = pos.get(r.source), p2 = pos.get(r.target);
+        if (!p1 || !p2) continue;
+        const hi = r.source === selectedEntityId || r.target === selectedEntityId;
+        const mx = (p1.x + p2.x) / 2;
+        const my = (p1.y + p2.y) / 2 - (Math.abs(p1.x - p2.x) > 250 ? 28 : 0);
+        svgHtml += `<path class="graph-edge" d="M ${p1.x} ${p1.y} Q ${mx} ${my} ${p2.x} ${p2.y}" fill="none" stroke="${hi ? "var(--primary)" : "var(--border)"}" stroke-width="${hi ? 2.2 : 1.1}" stroke-opacity="${hi ? 0.95 : 0.55}" />`;
+      }
+
+      // Nodes
+      for (const e of visible) {
+        const p = pos.get(e.id);
+        const isSel = e.id === selectedEntityId;
+        const isAdj = connectedToSelected.has(e.id);
+        const label = displayName(e);
+        const shortLabel = label.length > 18 ? label.slice(0, 17) + "…" : label;
+        svgHtml += `
+          <g class="graph-node" data-eid="${e.id}" opacity="${isAdj ? 1 : 0.45}">
+            <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 15 : 11}" fill="${TYPE_COLORS[e.type] || "var(--primary)"}" stroke="${isSel ? "var(--foreground)" : "var(--card)"}" stroke-width="${isSel ? 2.5 : 1.5}" />
+            <text x="${p.x}" y="${p.y + 26}" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="${isSel ? 600 : 400}">${escapeHtml(shortLabel)}</text>
+          </g>`;
+      }
+
+      svg.innerHTML = svgHtml;
+      svg.querySelectorAll(".graph-node").forEach(g => {
+        g.addEventListener("click", () => {
+          selectedEntityId = Number(g.dataset.eid);
+          renderGraph();
+          renderInspector(selectedEntityId);
+        });
+      });
+    }
+
+    function renderInspector(eid) {
+      const box = document.getElementById("entity-inspector");
+      const e = getEntity(eid);
+      if (!e) {
+        box.innerHTML = `<div class="text-xs text-[var(--muted-foreground)]">Entity not found.</div>`;
+        return;
+      }
+      const attrs = Object.entries(e.attributes || {}).map(([k, v]) => `
+        <div class="flex justify-between gap-2 py-1 border-b border-[var(--border)] last:border-0 text-xs">
+          <span class="text-[var(--muted-foreground)] font-mono shrink-0">${escapeHtml(k)}</span>
+          <span class="text-right break-words">${escapeHtml(v)}</span>
+        </div>`).join("");
+
+      const nbrs = getNeighbors(eid).map(n => `
+        <button type="button" onclick="jumpToEntity(${n.entity.id})" class="w-full text-left px-2.5 py-1.5 rounded-md text-xs bg-[var(--card)] border border-[var(--border)] hover:bg-[var(--secondary)] transition flex items-center justify-between gap-2">
+          <span class="font-mono text-[var(--muted-foreground)]">${n.dir === "out" ? "→" : "←"} ${escapeHtml(n.rel)}</span>
+          <span class="font-medium truncate">${escapeHtml(displayName(n.entity))}</span>
+        </button>`).join("");
+
+      const prov = (e.sources || []).map(s => `
+        <div class="text-xs font-mono px-2.5 py-1.5 rounded-md bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">
+          ${escapeHtml(s.system)}.<span class="text-[var(--foreground)]">${escapeHtml(s.dataset)}</span> · ${escapeHtml(s.record_id)}
+        </div>`).join("");
+
+      box.innerHTML = `
+        <div class="flex items-start justify-between gap-2 pb-2 border-b border-[var(--border)]">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--muted-foreground)]">
+              <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:${TYPE_COLORS[e.type]}"></span>
+              ${escapeHtml(e.type)} · #${e.id}
+            </span>
+            <h3 class="text-sm font-semibold mt-0.5">${escapeHtml(displayName(e))}</h3>
+          </div>
+          <span class="px-2 py-0.5 rounded text-xs font-mono bg-[var(--secondary)] text-[var(--secondary-foreground)]">${(e.sources || []).length} src</span>
+        </div>
+        <div class="space-y-1">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)]">Golden Attributes</div>
+          <div>${attrs}</div>
+        </div>
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)]">Connected Graph Edges (${getNeighbors(eid).length})</div>
+          <div class="space-y-1 max-h-40 overflow-y-auto">${nbrs || '<div class="text-xs text-[var(--muted-foreground)]">None</div>'}</div>
+        </div>
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)]">Provenance Trail</div>
+          <div class="space-y-1">${prov}</div>
+        </div>`;
+    }
+
+    function jumpToEntity(eid) {
+      selectedEntityId = eid;
+      switchTab("graph");
+      renderGraph();
+      renderInspector(eid);
+    }
+    window.jumpToEntity = jumpToEntity;
+
+    // =========================================================================
+    // Entity Resolution & HITL Tab
+    // =========================================================================
+    function runAliasTest() {
+      const raw = document.getElementById("alias-test-input").value.trim();
+      const box = document.getElementById("alias-test-result");
+      const players = state.entities.filter(e => e.type === "Player");
+      let best = null;
+      for (const p of players) {
+        const res = matchCricketAlias(raw, p.attributes?.full_name || p.name);
+        if (!best || res.score > best.score) best = { ...res, player: p };
+      }
+      if (!raw) {
+        box.innerHTML = `<span class="text-[var(--muted-foreground)]">Enter a player name variation above to test resolution.</span>`;
+        return;
+      }
+      if (best && best.matched) {
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span><strong class="font-mono">${escapeHtml(raw)}</strong> → <button type="button" onclick="jumpToEntity(${best.player.id})" class="font-semibold text-[var(--link)] hover:underline">${escapeHtml(displayName(best.player))}</button> (#${best.player.id})</span>
+            <span class="px-2 py-0.5 rounded font-mono text-[var(--success)] bg-[var(--secondary)]">score ${best.score.toFixed(2)}</span>
+          </div>
+          <div class="text-[var(--muted-foreground)] mt-1">Rule: ${escapeHtml(best.rule)} · ${escapeHtml(best.player.attributes?.franchise || "")} (₹${escapeHtml(best.player.attributes?.auction_price_cr || "0")} Cr)</div>`;
+      } else {
+        box.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span>No canonical Player match for <strong class="font-mono">${escapeHtml(raw)}</strong></span>
+            <span class="px-2 py-0.5 rounded font-mono text-[var(--warning)] bg-[var(--secondary)]">new entity</span>
+          </div>
+          <div class="text-[var(--muted-foreground)] mt-1">${escapeHtml(best?.rule || "Would be created as a new Player entity in Aryx.")}</div>`;
+      }
+    }
+
+    function renderHitlQueue() {
+      const box = document.getElementById("hitl-queue-list");
+      box.innerHTML = state.hitlQueue.map(item => `
+        <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-2 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono font-semibold">Pair #${item.id} · similarity ${item.score.toFixed(4)}</span>
+            <span class="px-2 py-0.5 rounded-full font-medium border border-[var(--border)] bg-[var(--secondary)] ${item.status === "approved" ? "text-[var(--success)]" : item.status === "rejected" ? "text-[var(--error)]" : "text-[var(--warning)]"}">${item.status}</span>
+          </div>
+          <div class="space-y-0.5">
+            <div><span class="text-[var(--muted-foreground)]">Left:</span> ${escapeHtml(item.leftLabel)}</div>
+            <div><span class="text-[var(--muted-foreground)]">Right:</span> ${escapeHtml(item.rightLabel)}</div>
+          </div>
+          <div class="text-[var(--muted-foreground)]">${escapeHtml(item.reason)}</div>
+          ${item.status === "pending" ? `
+            <div class="flex gap-2 pt-1">
+              <button type="button" onclick="decideHitl(${item.id}, true)" class="px-2.5 py-1 rounded-md font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">Approve Merge</button>
+              <button type="button" onclick="decideHitl(${item.id}, false)" class="px-2.5 py-1 rounded-md font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90">Reject</button>
+            </div>` : ""}
+        </div>`).join("");
+
+      const tbody = document.getElementById("rules-tbody");
+      document.getElementById("rules-count").textContent = `${state.corrections.length} active standing rules`;
+      tbody.innerHTML = state.corrections.map(c => `
+        <tr>
+          <td class="py-2 pr-3 font-mono text-[var(--muted-foreground)]">#${c.id}</td>
+          <td class="py-2 pr-3"><span class="px-2 py-0.5 rounded font-mono bg-[var(--secondary)] text-[var(--secondary-foreground)]">${escapeHtml(c.kind)}</span></td>
+          <td class="py-2 pr-3 font-medium">${escapeHtml(c.subject)}</td>
+          <td class="py-2 pr-3">${escapeHtml(c.object)}</td>
+          <td class="py-2 text-[var(--muted-foreground)]">${escapeHtml(c.detail)}</td>
+        </tr>`).join("");
+    }
+
+    function decideHitl(id, approve) {
+      const item = state.hitlQueue.find(x => x.id === id);
+      if (!item || item.status !== "pending") return;
+      item.status = approve ? "approved" : "rejected";
+      if (approve) {
+        const nextRuleId = Math.max(0, ...state.corrections.map(c => c.id)) + 1;
+        state.corrections.unshift({
+          id: nextRuleId,
+          kind: "alias",
+          subject: item.aliasName || item.leftLabel,
+          object: item.canonicalName || item.rightLabel,
+          detail: "Approved via browser HITL adjudication queue"
+        });
+        if (item.targetId) {
+          const target = getEntity(item.targetId);
+          if (target) {
+            target.sources.push({ system: "hitl", dataset: "browser_adjudication", record_id: `alias:${item.aliasName}` });
+          }
+        }
+      }
+      refreshAll();
+    }
+    window.decideHitl = decideHitl;
+
+    // =========================================================================
+    // Accuracy Lab & RDF/OWL Tab
+    // =========================================================================
+    function generateTurtle() {
+      const lines = [
+        "@prefix aryx: <https://cricket-aryx.open/ontology/ontology#> .",
+        "@prefix ent: <https://cricket-aryx.open/ontology/entity/> .",
+        "@prefix owl: <http://www.w3.org/2002/07/owl#> .",
+        "@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .",
+        "@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .",
+        ""
+      ];
+      for (const e of state.entities) {
+        lines.push(`ent:${e.id} a owl:NamedIndividual, aryx:${e.type} ;`);
+        lines.push(`    rdfs:label "${displayName(e).replace(/"/g, '\\"')}" ;`);
+        for (const r of state.relationships.filter(x => x.source === e.id)) {
+          lines.push(`    aryx:${r.name} ent:${r.target} ;`);
+        }
+        for (const [k, v] of Object.entries(e.attributes || {})) {
+          lines.push(`    aryx:${k} "${String(v).replace(/"/g, '\\"')}"^^xsd:string ;`);
+        }
+        const srcs = (e.sources || []).map(s => `"${s.system}:${s.dataset}:${s.record_id}"`);
+        if (srcs.length) {
+          lines.push(`    aryx:source ${srcs.join(", ")} .`);
+        } else {
+          lines[lines.length - 1] = lines[lines.length - 1].replace(/ ;$/, " .");
+        }
+        lines.push("");
+      }
+      return lines.join("\n");
+    }
+
+    function renderLabAndRdf() {
+      const box = document.getElementById("lab-cards");
+      box.innerHTML = state.benchmarks.map((b, i) => `
+        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <h3 class="text-xs sm:text-sm font-semibold">Q${i + 1}: ${escapeHtml(b.question)}</h3>
+            <div class="flex flex-wrap gap-1.5 shrink-0">
+              <span class="px-2 py-0.5 rounded-full text-xs font-mono bg-[var(--secondary)] text-[var(--success)] border border-[var(--border)]">ON: ${b.onCitations} citations</span>
+              <span class="px-2 py-0.5 rounded-full text-xs font-mono bg-[var(--secondary)] text-[var(--error)] border border-[var(--border)]">OFF: ${b.offCitations} citations</span>
+              <span class="px-2 py-0.5 rounded-full text-xs font-mono bg-[var(--secondary)] text-[var(--foreground)] border border-[var(--border)]">Multi-Hop: ${b.agentCitations} citations</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <div class="font-semibold text-[var(--error)]">Ontology OFF (No Grounding)</div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(b.offText)}</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <div class="font-semibold text-[var(--foreground)]">Aryx /lab/ab (Ontology ON · 1-Hop)</div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(b.onText)}</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <div class="font-semibold text-[var(--success)]">Multi-Hop Cricket Agent (2–3 Hops)</div>
+              <p class="text-[var(--foreground)] leading-relaxed">${escapeHtml(b.agentText)}</p>
+            </div>
+          </div>
+        </div>`).join("");
+
+      document.getElementById("rdf-preview").textContent = generateTurtle();
+    }
+
+    // =========================================================================
+    // In-Browser CSV Upload (Zero-Docker Ingestion!)
+    // =========================================================================
+    function parseCsv(text) {
+      const lines = text.trim().split(/\r?\n/).filter(Boolean);
+      if (lines.length < 2) return [];
+      const headers = lines[0].split(",").map(h => h.trim());
+      return lines.slice(1).map(line => {
+        const vals = line.split(",").map(v => v.trim());
+        const obj = {};
+        headers.forEach((h, i) => obj[h] = vals[i] ?? "");
+        return obj;
+      });
+    }
+
+    function ingestUploadedCsv(filename, text) {
+      const rows = parseCsv(text);
+      if (!rows.length) return showBanner("CSV file had no data rows.");
+      let nextId = Math.max(100, ...state.entities.map(e => e.id)) + 1;
+      let addedEntities = 0, autoResolved = 0;
+
+      const ensureEntity = (type, matchFn, builder) => {
+        const hit = state.entities.find(e => e.type === type && matchFn(e));
+        if (hit) return hit;
+        const created = builder(nextId++);
+        state.entities.push(created);
+        addedEntities++;
+        return created;
+      };
+
+      const cols = Object.keys(rows[0]);
+      if (cols.includes("batter_name") && cols.includes("bowler_name")) {
+        rows.forEach((r, idx) => {
+          const findOrCreatePlayer = (rawName) => {
+            const existing = state.entities.find(e => e.type === "Player" && matchCricketAlias(rawName, e.attributes?.full_name || e.name).matched);
+            if (existing) {
+              autoResolved++;
+              existing.sources.push({ system: "csv_upload", dataset: filename, record_id: `row:${idx + 1}` });
+              return existing;
+            }
+            return ensureEntity("Player", e => (e.attributes?.full_name || e.name).toLowerCase() === rawName.toLowerCase(), id => ({
+              id, type: "Player", name: rawName,
+              attributes: { full_name: rawName, franchise: "Uploaded CSV", role: "Player", batting_style: "—", bowling_style: "—", auction_price_cr: "0.0" },
+              sources: [{ system: "csv_upload", dataset: filename, record_id: `row:${idx + 1}` }]
+            }));
+          };
+          const batter = findOrCreatePlayer(r.batter_name);
+          const bowler = findOrCreatePlayer(r.bowler_name);
+          const venue = ensureEntity("Venue", e => e.name.toLowerCase() === (r.venue_name || "").toLowerCase(), id => ({
+            id, type: "Venue", name: r.venue_name || "Unknown Venue",
+            attributes: { name: r.venue_name || "Unknown Venue", type: "Venue" },
+            sources: [{ system: "csv_upload", dataset: filename, record_id: `venue:${idx + 1}` }]
+          }));
+          const match = ensureEntity("Match", e => e.name === r.match_id, id => ({
+            id, type: "Match", name: r.match_id || `U${idx + 1}`,
+            attributes: { name: r.match_id || `U${idx + 1}`, type: "Match" },
+            sources: [{ system: "csv_upload", dataset: filename, record_id: `match:${idx + 1}` }]
+          }));
+          const delId = nextId++;
+          state.entities.push({
+            id: delId, type: "MatchDelivery", name: `${r.match_id} · ${r.phase}`,
+            attributes: { ...r },
+            sources: [{ system: "csv_upload", dataset: filename, record_id: `row:${idx + 1}` }]
+          });
+          addedEntities++;
+          state.relationships.push(
+            { source: delId, target: batter.id, name: "BATTED_BY" },
+            { source: delId, target: bowler.id, name: "BOWLED_BY" },
+            { source: delId, target: venue.id, name: "PLAYED_AT" },
+            { source: delId, target: match.id, name: "IN_MATCH" }
+          );
+        });
+        showBanner(`Ingested ${rows.length} matchup rows from ${filename} in-browser: added ${addedEntities} entities and auto-resolved ${autoResolved} player alias references.`);
+      } else if (cols.includes("full_name")) {
+        rows.forEach((r, idx) => {
+          const p = ensureEntity("Player", e => (e.attributes?.full_name || e.name).toLowerCase() === (r.full_name || "").toLowerCase(), id => ({
+            id, type: "Player", name: r.full_name,
+            attributes: { ...r },
+            sources: [{ system: "csv_upload", dataset: filename, record_id: `row:${idx + 1}` }]
+          }));
+          if (r.franchise) {
+            const fr = ensureEntity("Franchise", e => e.name.toLowerCase() === r.franchise.toLowerCase(), id => ({
+              id, type: "Franchise", name: r.franchise,
+              attributes: { name: r.franchise, type: "Franchise" },
+              sources: [{ system: "csv_upload", dataset: filename, record_id: `fr:${idx + 1}` }]
+            }));
+            state.relationships.push({ source: p.id, target: fr.id, name: "PLAYED_FOR" });
+          }
+        });
+        showBanner(`Ingested ${rows.length} player rows from ${filename} directly in-browser (+${addedEntities} entities).`);
+      } else {
+        showBanner(`Unrecognized CSV schema in ${filename}. Expected columns from players_auction.csv (full_name) or match_deliveries.csv (batter_name, bowler_name).`);
+      }
+      refreshAll();
+    }
+
+    // =========================================================================
+    // Live Aryx Lite API Connection (Optional)
+    // =========================================================================
+    async function connectLiveAryx() {
+      const base = document.getElementById("aryx-url-input").value.trim().replace(/\/$/, "");
+      const wsId = Number(document.getElementById("aryx-ws-input").value || 4);
+      try {
+        const [entsResp, graphResp, corrResp] = await Promise.all([
+          fetch(`${base}/data/entities?workspace_id=${wsId}&limit=500`).then(r => r.json()),
+          fetch(`${base}/graph?workspace_id=${wsId}`).then(r => r.json()),
+          fetch(`${base}/admin/workspaces/${wsId}/corrections`).then(r => r.json())
+        ]);
+        state.entities = entsResp.items || [];
+        state.relationships = graphResp.relationships || [];
+        state.corrections = corrResp || [];
+        document.getElementById("mode-badge").textContent = `Live Aryx API (ws=${wsId})`;
+        showBanner(`Connected to live Aryx Lite at ${base} (workspace #${wsId}: ${state.entities.length} entities, ${state.relationships.length} relationships).`);
+        refreshAll();
+      } catch (err) {
+        showBanner(`Could not reach ${base} (${err.message}). Staying on Zero-Docker Snapshot mode — run Aryx Lite locally with CORS enabled or use Snapshot mode.`);
+      }
+    }
+
+    function showBanner(msg) {
+      const b = document.getElementById("status-banner");
+      b.textContent = msg;
+      b.classList.remove("hidden");
+    }
+
+    // =========================================================================
+    // Tabs, KPIs, and Event Wiring
+    // =========================================================================
+    function switchTab(name) {
+      ["ask", "graph", "er", "lab"].forEach(t => {
+        document.getElementById(`tab-${t}`).setAttribute("aria-selected", String(t === name));
+        document.getElementById(`panel-${t}`).classList.toggle("hidden", t !== name);
+      });
+    }
+
+    function updateKpis() {
+      const totalSources = state.entities.reduce((acc, e) => acc + (e.sources || []).length, 0);
+      const aliasRules = state.corrections.filter(c => c.kind === "alias").length;
+      document.getElementById("kpi-entities").textContent = String(state.entities.length);
+      document.getElementById("kpi-edges").textContent = String(state.relationships.length);
+      document.getElementById("kpi-sources").textContent = String(totalSources);
+      document.getElementById("kpi-merged").textContent = String(aliasRules);
+    }
+
+    function refreshAll() {
+      updateKpis();
+      renderTypeFilters();
+      renderGraph();
+      renderInspector(selectedEntityId);
+      renderHitlQueue();
+      renderLabAndRdf();
+      const q = document.getElementById("ask-input").value || "How has Virat Kohli performed against spin bowlers at M. A. Chidambaram Stadium, and why does the pitch favor those bowlers?";
+      renderAskResult(runMultiHopQuery(q));
+    }
+
+    // Wire events
+    document.querySelectorAll("[role='tab']").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById("ask-run-btn").addEventListener("click", () => {
+      renderAskResult(runMultiHopQuery(document.getElementById("ask-input").value));
+    });
+    document.getElementById("ask-input").addEventListener("keydown", e => {
+      if (e.key === "Enter") renderAskResult(runMultiHopQuery(e.target.value));
+    });
+    document.querySelectorAll(".preset-q").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("ask-input").value = btn.dataset.q;
+        renderAskResult(runMultiHopQuery(btn.dataset.q));
+      });
+    });
+
+    document.getElementById("alias-test-btn").addEventListener("click", runAliasTest);
+    document.getElementById("alias-test-input").addEventListener("keydown", e => {
+      if (e.key === "Enter") runAliasTest();
+    });
+
+    document.getElementById("simulate-hitl-btn").addEventListener("click", () => {
+      const samples = [
+        { score: 0.842, aliasName: "Chepauk Stadium", canonicalName: "M. A. Chidambaram Stadium (#72)", leftLabel: "Venue (incoming): Chepauk Stadium", rightLabel: "Venue (#72): M. A. Chidambaram Stadium", reason: "Venue alias detected in 0.80–0.90 HITL review band.", targetId: 72 },
+        { score: 0.865, aliasName: "R. Khan", canonicalName: "Rashid Khan (#57)", leftLabel: "Player (incoming): R. Khan", rightLabel: "Player (#57): Rashid Khan (Gujarat Titans)", reason: "Initial + surname match in HITL review band.", targetId: 57 },
+        { score: 0.819, aliasName: "Feroz Shah Kotla", canonicalName: "Arun Jaitley Stadium (rebrand)", leftLabel: "Venue (historical): Feroz Shah Kotla", rightLabel: "Venue (current): Arun Jaitley Stadium", reason: "Historical stadium rebrand flagged for human sign-off.", targetId: null }
+      ];
+      const pick = samples[simCounter++ % samples.length];
+      const nextId = Math.max(0, ...state.hitlQueue.map(x => x.id)) + 1;
+      state.hitlQueue.unshift({ id: nextId, status: "pending", ...pick });
+      renderHitlQueue();
+    });
+
+    document.getElementById("toggle-connect-btn").addEventListener("click", () => {
+      document.getElementById("connect-drawer").classList.toggle("hidden");
+    });
+    document.getElementById("connect-live-btn").addEventListener("click", connectLiveAryx);
+    document.getElementById("reset-demo-btn").addEventListener("click", () => {
+      state = cloneState(INITIAL_SNAPSHOT);
+      selectedEntityId = 55;
+      document.getElementById("mode-badge").textContent = "Zero-Docker Snapshot";
+      showBanner("Restored original Aryx Lite workspace #4 snapshot.");
+      refreshAll();
+    });
+
+    document.getElementById("csv-upload").addEventListener("change", e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => ingestUploadedCsv(file.name, String(reader.result || ""));
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    function downloadText(filename, text, mime) {
+      const blob = new Blob([text], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+    }
+    document.getElementById("download-ttl-btn").addEventListener("click", () => downloadText("cricket_ontology.ttl", generateTurtle(), "text/turtle"));
+    document.getElementById("download-json-btn").addEventListener("click", () => downloadText("cricket_aryx_snapshot.json", JSON.stringify(state, null, 2), "application/json"));
+
+    // Boot
+    document.getElementById("ask-input").value = "How has Virat Kohli performed against spin bowlers at M. A. Chidambaram Stadium, and why does the pitch favor those bowlers?";
+    refreshAll();
+    runAliasTest();
+  </script>
+</body>
+</html>
